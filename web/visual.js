@@ -173,7 +173,7 @@
       fill(200);
       textAlign(CENTER, CENTER);
       textSize(16);
-      text("Charge la démo (bouton ci-dessous) puis clique sur Démarrer.", width / 2, height / 2);
+      text("Clique sur « Écouter » sous le visuel pour lancer la lecture.", width / 2, height / 2);
     }
   };
 })(typeof window !== "undefined" ? window : globalThis);

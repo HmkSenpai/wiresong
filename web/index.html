@@ -4,58 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wiresong — le réseau devient musique</title>
-<meta name="description" content="Wiresong transforme une capture réseau (.pcap) en musique et en visuel génératif : un réseau sain sonne harmonieux, un scan de ports devient une dissonance.">
+<meta name="description" content="Wiresong transforme une capture réseau (.pcap) en musique : trafic sain = harmonie, scan de ports = dissonance.">
 <style>
   :root { color-scheme: dark; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0a0c12; color: #e5e9f0; }
-  header { padding: 20px 24px 4px; max-width: 1100px; margin: 0 auto; }
-  h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: .02em; }
+  header, main, footer { max-width: 1100px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  header { padding-top: 22px; padding-bottom: 6px; }
+  main { padding-top: 10px; padding-bottom: 20px; }
+  h1 { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: .02em; }
   h1 .logo { color: #38bdf8; }
-  p.lede { margin: 0; color: #a8b2c1; max-width: 70ch; }
-  main { max-width: 1100px; margin: 0 auto; padding: 12px 24px 32px; }
+  p.lede { margin: 0; color: #a8b2c1; }
   #visual { height: 420px; border: 1px solid #263041; border-radius: 10px; overflow: hidden; background: #0a0c12; }
   #visual canvas { display: block; }
-  .controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: end; margin: 16px 0 8px; }
-  .field { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: #a8b2c1; }
-  .field input[type="range"] { width: 160px; }
-  select, button { font: inherit; }
-  select { background: #141a26; color: #e5e9f0; border: 1px solid #33415c; border-radius: 6px; padding: 6px 8px; }
-  button { background: #1d4ed8; color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
-  button:hover { background: #2563eb; }
-  button:disabled { background: #14532d; cursor: default; }
-  button.secondary { background: #263041; }
-  button.secondary:hover { background: #33415c; }
-  .tension { flex: 1 1 220px; min-width: 200px; }
-  .tension .track { height: 8px; background: #232b3a; border-radius: 4px; overflow: hidden; }
+
+  .transport { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 16px 0 6px; }
+  button { font: inherit; }
+  #playbtn { background: #1d4ed8; color: #fff; border: 0; border-radius: 10px; padding: 14px 28px; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
+  #playbtn:hover { background: #2563eb; }
+  #playbtn:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+  .filebtn { background: #263041; color: #e5e9f0; border-radius: 10px; padding: 11px 18px; cursor: pointer; font-size: .95rem; }
+  .filebtn:hover { background: #33415c; }
+  .filebtn input { display: none; }
+  .tension { flex: 1 1 200px; min-width: 180px; font-size: .85rem; color: #a8b2c1; }
+  .tension .track { height: 8px; background: #232b3a; border-radius: 4px; overflow: hidden; margin-top: 4px; }
   .tension .fill { height: 100%; width: 0%; background: #ef4444; transition: width .12s linear; }
-  #status { color: #93c5fd; min-height: 1.2em; }
-  #summary { white-space: pre-line; color: #a8b2c1; font-size: .9rem; }
-  .hint { color: #71809a; font-size: .85rem; max-width: 80ch; }
-  kbd { background: #263041; border-radius: 4px; padding: 0 5px; }
-  footer { color: #71809a; font-size: .85rem; max-width: 1100px; margin: 0 auto; padding: 0 24px 28px; }
+
+  .settings { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: end; margin: 8px 0 4px; }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: #a8b2c1; }
+  .field input[type="range"] { width: 150px; }
+  select { font: inherit; background: #141a26; color: #e5e9f0; border: 1px solid #33415c; border-radius: 6px; padding: 6px 8px; }
+
+  #status { color: #93c5fd; min-height: 1.2em; margin: 8px 0 2px; }
+  #summary { white-space: pre-line; color: #8b98ac; font-size: .85rem; margin: 2px 0 0; }
+  footer { color: #71809a; font-size: .82rem; padding-top: 4px; padding-bottom: 26px; }
   a { color: #7dd3fc; }
+  @media (max-width: 640px) {
+    #visual { height: 320px; }
+    #playbtn { width: 100%; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1><span class="logo">Wire</span>song</h1>
-  <p class="lede">Une capture réseau (.pcap) devient musique et visuel génératif :
-  un trafic sain joue une gamme pentatonique, un scan de ports ou des resets
-  cassent l'harmonie — on le voit, on l'entend. Avant les câbles et TCP/IP,
-  les tambours de signal comme le <em>nkul</em> faisaient déjà circuler
-  l'information par le rythme : Wiresong redonne une voix au réseau.</p>
+  <p class="lede">Une capture réseau devient musique : trafic sain, ça sonne juste ; scan de ports, ça détonne.</p>
 </header>
 
 <main>
   <div id="visual"></div>
 
-  <div class="controls">
-    <button id="startbtn" type="button">Démarrer (audio)</button>
-    <button id="playbtn" type="button">Lecture</button>
-    <button id="demobtn" type="button" class="secondary">Charger la démo</button>
-    <label class="field">events.json (conversion d'un .pcap)
+  <div class="transport">
+    <button id="playbtn" type="button">Écouter la démo</button>
+    <label class="filebtn" for="fileinput">Charger ma capture (.json)
       <input id="fileinput" type="file" accept=".json,application/json">
     </label>
+    <div class="tension">Tension du réseau — <span id="tensionval">0.00</span>
+      <div class="track"><div class="fill" id="tensionbar"></div></div>
+    </div>
+  </div>
+
+  <div class="settings">
     <label class="field">Tempo — <span id="bpmval">110 BPM</span>
       <input id="bpm" type="range" min="60" max="180" step="5" value="110">
     </label>
@@ -66,43 +74,28 @@
         <option value="hirajoshi">Hirajoshi (La)</option>
       </select>
     </label>
-    <label class="field">Vitesse de lecture
+    <label class="field">Vitesse
       <select id="speed">
-        <option value="1" selected>×1</option>
+        <option value="1" selected>×1 (temps réel)</option>
         <option value="4">×4</option>
         <option value="16">×16</option>
       </select>
     </label>
-    <div class="field tension">Tension S — <span id="tensionval">0.00</span>
-      <div class="track"><div class="fill" id="tensionbar"></div></div>
-    </div>
   </div>
 
-  <p id="status"></p>
+  <p id="status">Prêt — clique sur « Écouter la démo » (16 secondes).</p>
   <p id="summary"></p>
-  <p class="hint">
-    Scénario de démo : trafic TLS/DNS normal, puis à ~8 s un scan de 100 ports
-    (S monte vers 1, distorsion et couleur d'alerte), puis retour au calme.
-    Les ACK purs ne jouent pas de note mélodique mais restent visibles en
-    petits points. Changer le tempo, la gamme ou la vitesse reconstruit le
-    planning et repart du début. Pour ta propre capture :
-    <kbd>python pcap_to_events.py capture.pcap</kbd> puis charge le
-    <kbd>events.json</kbd> produit. Ne publie jamais une capture réelle —
-    elle contient des adresses IP (voir <kbd>AGENTS.md</kbd> §9).
-  </p>
 </main>
 
 <footer>
-  Projet <strong>Wiresong</strong> pour InnovArt 2027 (Art &amp; Technology Hack Day).
-  Code assisté par IA, déclaré publiquement — voir le README.
-  Spécification du mapping musical : <a href="../MAPPING_RULES.md">MAPPING_RULES.md</a>.
+  Wiresong — InnovArt 2027 · <a href="https://github.com/HmkSenpai/wiresong">code source</a> · licence MIT · code assisté par IA, déclaré dans le README.
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/tone@15.0.4/build/Tone.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
-<script src="mapping.js"></script>
-<script src="audio.js"></script>
-<script src="visual.js"></script>
-<script src="app.js"></script>
+<script src="mapping.js?v=20261226-ux1"></script>
+<script src="audio.js?v=20261226-ux1"></script>
+<script src="visual.js?v=20261226-ux1"></script>
+<script src="app.js?v=20261226-ux1"></script>
 </body>
 </html>
