@@ -1,5 +1,5 @@
 /*
- * visual.js — carte du réseau en flux animé (p5.js).
+ * visual.js - carte du réseau en flux animé (p5.js).
  *
  * Motif adapté de projets ouverts de visualisation de trafic :
  *  - zz85/packet_radar : paquets animés voyageant entre hôtes

@@ -1,4 +1,4 @@
-# AGENTS.md — Wiresong
+# AGENTS.md - Wiresong
 
 Ce fichier cadre le projet pour toute personne ou tout agent IA qui travaille dessus. Lis-le en entier avant de coder ou de proposer des changements.
 
@@ -10,7 +10,7 @@ Inspiration : avant les câbles et TCP/IP, les tambours de signal (comme le *nku
 
 ## 2. Contexte : le hackathon
 
-- **Événement** : InnovArt 2027 — Art and Technology Hack Day (Devpost), réservé aux étudiants.
+- **Événement** : InnovArt 2027 - Art and Technology Hack Day (Devpost), réservé aux étudiants.
 - **Thème** : utiliser la technologie pour aider ou transformer la façon dont on crée, analyse, partage ou vit l'art.
 - **Dates (heure du Cameroun)** :
   - Soumission Devpost : **2 janvier 2027 à 18h00** (12h00 New York).

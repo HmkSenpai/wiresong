@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wiresong — extraction .pcap/.pcapng -> events.json (voir AGENTS.md §5).
+"""Wiresong - extraction .pcap/.pcapng -> events.json (voir AGENTS.md §5).
 
 Usage :
     python pcap_to_events.py capture.pcap [-o events.json]
@@ -215,7 +215,7 @@ def make_demo_events():
     add(t, "ICMP", "10.0.0.1", attacker, None, None, "", 0, ("unreachable",), 70)
 
     # --- retour au calme (~9,5 -> ~14 s) : assez long pour que S redescende
-    # sous 0,2 (descente lente, alpha=0.1 par pas de 0,25 s — §5)
+    # sous 0,2 (descente lente, alpha=0.1 par pas de 0,25 s - §5)
     t = scan_start + 1.5
     for k in range(4):
         flow_sport = 44000 + k * 13
@@ -291,7 +291,7 @@ def main(argv=None):
         if pcap_path:
             write_demo_pcap(pcap_path, document["events"])
         s = document["summary"]
-        print(f"Démo : {s['packets']} paquets, {s['duration_s']} s — "
+        print(f"Démo : {s['packets']} paquets, {s['duration_s']} s - "
               f"protocoles {s['protocols']}, anomalies {s['anomalies']}")
         print(f"Écrit : {args.output}" + (f" (+ {pcap_path})" if pcap_path else ""))
         return 0
@@ -304,7 +304,7 @@ def main(argv=None):
     with open(args.output, "w", encoding="utf-8") as fh:
         json.dump(document, fh, indent=1)
     s = document["summary"]
-    print(f"{s['packets']} paquets, {s['duration_s']} s — "
+    print(f"{s['packets']} paquets, {s['duration_s']} s - "
           f"protocoles {s['protocols']}, anomalies {s['anomalies']}")
     print(f"Écrit : {args.output}")
     return 0

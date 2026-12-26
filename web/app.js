@@ -1,5 +1,5 @@
 /*
- * app.js — un seul geste principal : « Écouter ».
+ * app.js - un seul geste principal : « Écouter ».
  * Le clic charge les données si besoin, débloque l'audio (Tone.start()
  * exige un geste utilisateur) puis lance la lecture.
  * Un .pcap / .pcapng / events.json peut aussi être ouvert tel quel
@@ -49,7 +49,7 @@
   }
 
   function formatTicker(e) {
-    if (!e) return "—";
+    if (!e) return "-";
     var a = (e.anomaly || []).filter(function (x) { return x !== "syn" && x !== "fin"; });
     var flags = e.flags ? " " + e.flags : "";
     var warn = a.length ? " · " + a.join(" + ") : "";
@@ -80,7 +80,7 @@
       state.playing = false;
       state.paused = false;
       refreshButton();
-      setStatus("Terminé. À ~8 s, c'était le scan — tout le reste sonnait juste.");
+      setStatus("Terminé. À ~8 s, c'était le scan - tout le reste sonnait juste.");
     }, offset || 0);
     state.playing = true;
     state.paused = false;
@@ -118,7 +118,7 @@
     state.source = source;
     showSummary(doc);
     rebuild(false);
-    $("ticker").textContent = "—";
+    $("ticker").textContent = "-";
     $("ticker").classList.remove("alert");
     refreshButton();
     return true;

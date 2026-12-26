@@ -1,5 +1,5 @@
 /*
- * mapping.js — règles réseau -> musique (MAPPING_RULES.md, qui fait foi).
+ * mapping.js - règles réseau -> musique (MAPPING_RULES.md, qui fait foi).
  * Fonctions pures, sans DOM ni Tone.js : testables sous Node (tests/).
  * Dans le navigateur, exposées via window.WiresongMapping.
  */
@@ -77,7 +77,7 @@
     return out;
   }
 
-  // §5 : score de tension S — fenêtre glissante 1 s, min. 10 paquets,
+  // §5 : score de tension S - fenêtre glissante 1 s, min. 10 paquets,
   // lissage alpha 0.5 (montée) / 0.1 (descente), pas de 0,25 s.
   function tensionSeries(events) {
     if (!events.length) return [];
@@ -149,7 +149,7 @@
   }
 
   /*
-   * §7 Musicalisation — le système derrière le « vent » des paquets
+   * §7 Musicalisation - le système derrière le « vent » des paquets
    * (musique générative) : une progression d'accords guide la mélodie.
    * Chaque accord = racine + tones (demi-tons relatifs à la tonique de la
    * gamme). Les tones pentatoniques sont des tones d'accord ou des
@@ -182,7 +182,7 @@
   function relPc(midi, root) { return ((midi - root) % 12 + 12) % 12; }
 
   /*
-   * Adoucit les notes normales (§7) — jamais les anomalies (§4) :
+   * Adoucit les notes normales (§7) - jamais les anomalies (§4) :
    * - mélodie : recentrée près de la note précédente (saut max une quinte,
    *   7 demi-tons), préférence pour les tones de l'accord de la mesure,
    *   petite pénalité de répétition ; la cible reste celle du §1
@@ -298,7 +298,7 @@
         });
       }
 
-      // Pas de mélodie pour les ACK purs ni les paquets sans données (§1) —
+      // Pas de mélodie pour les ACK purs ni les paquets sans données (§1) -
       // sauf les vraies anomalies sans percussion (RST, unreachable…,
       // souvent payload 0), qui doivent quand même sonner (§4).
       // Un SYN de scan est déjà porté par l'entrée percussion ci-dessus.
@@ -340,7 +340,7 @@
     return { notes: notes, visuals: visuals, duration: duration, bpm: bpm, speed: speed, scale: scaleName };
   }
 
-  // §2 : 40 notes/s max — anomalies d'abord, puis plus gros paquets.
+  // §2 : 40 notes/s max - anomalies d'abord, puis plus gros paquets.
   function applyRateCap(notes) {
     var kept = [], perSecond = {};
     function tryKeep(note) {

@@ -1,5 +1,5 @@
 /*
- * audio.js — voix Tone.js (MAPPING_RULES §3, §4, §5, §6).
+ * audio.js - voix Tone.js (MAPPING_RULES §3, §4, §5, §6).
  * À n'appeler qu'après un clic utilisateur : Tone.start() (voir app.js).
  * Chaîne globale : synthés -> duckGain -> distortion -> limiter -> destination.
  */
@@ -27,7 +27,7 @@
       this.duck = new Tone.Gain(1);
       this.duck.connect(this.distortion);
       this.distortion.connect(this.limiter);
-      // §7 : réverbération en send parallèle — elle soude les notes
+      // §7 : réverbération en send parallèle - elle soude les notes
       // détachées en un même espace, au lieu de sons secs juxtaposés.
       this.reverb = new Tone.Reverb({ decay: 3.2, wet: 1 });
       this.reverbSend = new Tone.Gain(0.32);
@@ -37,7 +37,7 @@
 
       var out = this.duck;
       this.synths = {
-        // Nappe d'accords (§7) : attaque lente, longue tenue — le lit harmonique
+        // Nappe d'accords (§7) : attaque lente, longue tenue - le lit harmonique
         pad: new Tone.PolySynth(Tone.Synth, {
           oscillator: { type: "sine" },
           envelope: { attack: 0.6, decay: 0.8, sustain: 0.55, release: 1.6 },
@@ -66,7 +66,7 @@
         }).connect(out),
         // Clics DNS : arpèges courts (§3). PluckSynth monophonique direct :
         // il n'hérite pas de Monophonic, donc PolySynth le refuse
-        // (« Voice must extend Monophonic class ») — vérifié sous Tone 15.
+        // (« Voice must extend Monophonic class ») - vérifié sous Tone 15.
         DNS: new Tone.PluckSynth({
           attackNoise: 1.5, dampening: 4000, resonance: 0.7,
         }).connect(out),
@@ -145,7 +145,7 @@
         return;
       }
       if (a.indexOf("scan") >= 0) {
-        // Note hors gamme, graine fixe (§4) — la distortion suit S (§5)
+        // Note hors gamme, graine fixe (§4) - la distortion suit S (§5)
         var shifted = note.midi + M.scanDetuneSemitones(scaleName, Math.max(0, note.scanIndex || 0));
         this.synths.glitch.triggerAttackRelease(midiToNote(shifted), note.duration, when, vel);
         return;

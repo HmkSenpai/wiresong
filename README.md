@@ -1,26 +1,26 @@
-# Wiresong — le réseau devient musique
+# Wiresong - le réseau devient musique
 
 **Wiresong** transforme une capture réseau (fichier `.pcap` exporté de Wireshark) en musique et en visuel génératif : un réseau sain sonne harmonieux, une anomalie (scan de ports, resets, retransmissions) devient une dissonance que l'on entend et que l'on voit.
 
-> Avant les câbles et TCP/IP, les tambours de signal — comme le *nkul* des Beti — faisaient déjà circuler l'information par le rythme. Wiresong redonne une voix au réseau.
+> Avant les câbles et TCP/IP, les tambours de signal - comme le *nkul* des Beti - faisaient déjà circuler l'information par le rythme. Wiresong redonne une voix au réseau.
 
 **Démo en ligne : https://hmksenpai.github.io/wiresong/** (GitHub Pages)
 
-Projet créé pour **InnovArt 2027 — Art and Technology Hack Day** (soumission le 2 janvier 2027).
+Projet créé pour **InnovArt 2027 - Art and Technology Hack Day** (soumission le 2 janvier 2027).
 
 ![pipeline](https://img.shields.io/badge/pipeline-pcap%20%E2%86%92%20events.json%20%E2%86%92%20Tone.js%20%2B%20p5.js-blue)
 
 ## Écouter la démo (rien à installer)
 
 1. Ouvre la [démo en ligne](https://hmksenpai.github.io/wiresong/).
-2. Clique **« Écouter la démo »** — un seul clic : la démo se charge, le son se débloque (le navigateur l'exige) et la lecture démarre.
+2. Clique **« Écouter la démo »** - un seul clic : la démo se charge, le son se débloque (le navigateur l'exige) et la lecture démarre.
 3. Tu entends d'abord un trafic TLS/DNS calme et harmonieux. À ~8 s, un **scan de 100 ports** casse l'harmonie : notes hors gamme, distorsion qui monte avec le score de tension S, couleur d'alerte à l'écran. Puis retour au calme.
 
 Contrôles : tempo (défaut 110 BPM), choix de la gamme (pentatonique mineure/majeure, hirajoshi), vitesse de lecture ×1/×4/×16.
 
 ## Ta propre capture
 
-**Directement dans la page (recommandé)** : glisse ton fichier `.pcap` ou `.pcapng` sur le visuel, ou clique « Ouvrir un .pcap ». Il est lu **dans ton navigateur** (`web/pcap.js`, mêmes règles de détection que le script Python) — rien n'est envoyé sur un serveur. Clique ensuite sur « Écouter ma capture ».
+**Directement dans la page (recommandé)** : glisse ton fichier `.pcap` ou `.pcapng` sur le visuel, ou clique « Ouvrir un .pcap ». Il est lu **dans ton navigateur** (`web/pcap.js`, mêmes règles de détection que le script Python) - rien n'est envoyé sur un serveur. Clique ensuite sur « Écouter ma capture ».
 
 **Via le script Python** (pour archiver le JSON ou traiter un gros fichier) :
 
@@ -56,7 +56,7 @@ capture.pcap ──► pcap_to_events.py ──► events.json ──► web/ (T
 | `retransmission`, `reset`, `unreachable` | Dissonance : note désaccordée, triton après silence, chute de hauteur |
 | `scan` | Notes hors gamme (graine fixe) + distorsion pilotée par la tension S |
 
-**Règle d'or** : le trafic normal est toujours quantifié sur une **gamme pentatonique** et un **tempo** (case 16n la plus proche). Seules les anomalies ont le droit de sonner faux — c'est ce contraste qui rend l'état du réseau lisible à l'oreille. Les ACK purs ne jouent pas de mélodie (ils noieraient tout) mais comptent pour le débit et apparaissent en petits points dans le visuel.
+**Règle d'or** : le trafic normal est toujours quantifié sur une **gamme pentatonique** et un **tempo** (case 16n la plus proche). Seules les anomalies ont le droit de sonner faux - c'est ce contraste qui rend l'état du réseau lisible à l'oreille. Les ACK purs ne jouent pas de mélodie (ils noieraient tout) mais comptent pour le débit et apparaissent en petits points dans le visuel.
 
 La spécification complète et normative (gammes exactes, fusion anti-saturation, score de tension S lissé, plafond de 40 notes/s, compression des silences > 2 s) est dans [`MAPPING_RULES.md`](MAPPING_RULES.md) ; le cadrage du projet dans [`AGENTS.md`](AGENTS.md).
 
@@ -94,10 +94,10 @@ node --test tests/    # 16 tests : degrés/octaves, fusion, tension S, parseur p
 
 ## Remerciements et usage de l'IA
 
-Développé pour InnovArt 2027. **Déclaration d'utilisation de l'IA** : ce projet a été codé avec l'aide d'un assistant IA (agent de code), conformément aux règles du projet (`AGENTS.md` §3) ; la conception du mapping (`MAPPING_RULES.md`), le choix des règles musicales et la soutenance restent humains. Bibliothèques : [Tone.js](https://tonejs.github.io/) (audio), [p5.js](https://p5js.org/) (visuel), [scapy](https://scapy.net/) (extraction) — toutes sous leurs licences respectives, chargées depuis CDN pour le web.
+Développé pour InnovArt 2027. **Déclaration d'utilisation de l'IA** : ce projet a été codé avec l'aide d'un assistant IA (agent de code), conformément aux règles du projet (`AGENTS.md` §3) ; la conception du mapping (`MAPPING_RULES.md`), le choix des règles musicales et la soutenance restent humains. Bibliothèques : [Tone.js](https://tonejs.github.io/) (audio), [p5.js](https://p5js.org/) (visuel), [scapy](https://scapy.net/) (extraction) - toutes sous leurs licences respectives, chargées depuis CDN pour le web.
 
-Inspirations pour la visualisation (motifs adaptés, code original) : [packet_radar](https://github.com/zz85/packet_radar) (paquets animés entre hôtes), [Network-Sonification](https://github.com/dmeldrum6/Network-Sonification) (sonification réseau temps réel), [packet-highway](https://github.com/eric-rolph/packet-highway) (paquets de contrôle signalés, classes de service), [PcapViz](https://github.com/1ultimat3/PcapViz) et [network-traffic-visualization](https://github.com/webpro255/network-traffic-visualization) (graphes de nœuds/liens, couleur par protocole).
+Inspirations pour la visualisation (motifs adaptés, code original) : [packet_radar](https://github.com/zz85/packet_radar) (paquets animés entre hôtes), [packet-highway](https://github.com/eric-rolph/packet-highway) (paquets de contrôle signalés, classes de service), [PcapViz](https://github.com/1ultimat3/PcapViz) et [network-traffic-visualization](https://github.com/webpro255/network-traffic-visualization) (graphes de nœuds/liens, couleur par protocole).
 
 ## Licence
 
-MIT — voir [`LICENSE`](LICENSE).
+MIT - voir [`LICENSE`](LICENSE).

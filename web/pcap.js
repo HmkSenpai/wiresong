@@ -1,5 +1,5 @@
 /*
- * pcap.js — lecture .pcap / .pcapng dans le navigateur.
+ * pcap.js - lecture .pcap / .pcapng dans le navigateur.
  * Même format de sortie que pcap_to_events.py (AGENTS.md §5) et mêmes
  * règles de détection : syn/fin/reset (flags TCP), unreachable (ICMP 3),
  * retransmission (séquence TCP revue), scan (>= 15 ports distincts / 1 s).
