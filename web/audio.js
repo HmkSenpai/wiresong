@@ -52,8 +52,10 @@
           envelope: { attack: 0.01, decay: 0.3, sustain: 0.4, release: 0.5 },
           filterEnvelope: { attack: 0.001, decay: 0.2, sustain: 0.3, baseFrequency: 300, octaves: 2 },
         }).connect(out),
-        // Clics DNS : arpèges courts (§3)
-        DNS: new Tone.PolySynth(Tone.PluckSynth, {
+        // Clics DNS : arpèges courts (§3). PluckSynth monophonique direct :
+        // il n'hérite pas de Monophonic, donc PolySynth le refuse
+        // (« Voice must extend Monophonic class ») — vérifié sous Tone 15.
+        DNS: new Tone.PluckSynth({
           attackNoise: 1.5, dampening: 4000, resonance: 0.7,
         }).connect(out),
         // ICMP : ping résonant doux (bonus §3)
@@ -133,6 +135,11 @@
       }
       if (note.proto === "ICMP") {
         synth.triggerAttackRelease(name, Math.max(0.2, note.duration), when, vel * 0.5);
+        return;
+      }
+      if (note.proto === "OTHER") {
+        // NoiseSynth n'a pas de hauteur : triggerAttackRelease(durée, temps, vélocité)
+        synth.triggerAttackRelease(note.duration, when, vel * 0.6);
         return;
       }
       synth.triggerAttackRelease(name, note.duration, when, Math.min(1, vel));
