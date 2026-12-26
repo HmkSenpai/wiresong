@@ -4,7 +4,7 @@
 
 > Avant les câbles et TCP/IP, les tambours de signal - comme le *nkul* des Beti - faisaient déjà circuler l'information par le rythme. Wiresong redonne une voix au réseau.
 
-**Démo en ligne : https://hmksenpai.github.io/wiresong/** (GitHub Pages)
+**Démo en ligne : https://hmksenpai.github.io/wiresong/** (GitHub Pages — injoignable depuis certains réseaux, voir « Hébergement »)
 
 Projet créé pour **InnovArt 2027 - Art and Technology Hack Day** (soumission le 2 janvier 2027).
 
@@ -97,6 +97,16 @@ node --test tests/    # 16 tests : degrés/octaves, fusion, tension S, parseur p
 Développé pour InnovArt 2027. **Déclaration d'utilisation de l'IA** : ce projet a été codé avec l'aide d'un assistant IA (agent de code), conformément aux règles du projet (`AGENTS.md` §3) ; la conception du mapping (`MAPPING_RULES.md`), le choix des règles musicales et la soutenance restent humains. Bibliothèques : [Tone.js](https://tonejs.github.io/) (audio), [p5.js](https://p5js.org/) (visuel), [scapy](https://scapy.net/) (extraction) - toutes sous leurs licences respectives, chargées depuis CDN pour le web.
 
 Inspirations pour la visualisation (motifs adaptés, code original) : [packet_radar](https://github.com/zz85/packet_radar) (paquets animés entre hôtes), [packet-highway](https://github.com/eric-rolph/packet-highway) (paquets de contrôle signalés, classes de service), [PcapViz](https://github.com/1ultimat3/PcapViz) et [network-traffic-visualization](https://github.com/webpro255/network-traffic-visualization) (graphes de nœuds/liens, couleur par protocole). Le mode **Abstrait** (champ de flux, traînées, anneaux) s'inspire des moteurs visuels temps réel du navigateur — [Hydra](https://github.com/hydra-synth/hydra) (synthèse vidéo live) et [WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) (particules influencées dans un champ) — réécrit en p5 pour rester synchronisé au paquet près ; le sélecteur **Affichage** bascule entre les deux modes, y compris en pleine lecture, et le choix est mémorisé.
+
+## Hébergement
+
+Trois voies, toutes automatiques à chaque push sur `main` :
+
+- **GitHub Pages** (`.github/workflows/pages.yml`) : https://hmksenpai.github.io/wiresong/ — le domaine `*.github.io` est injoignable depuis le réseau utilisé pour développer (timeout confirmé, aussi sur d'autres sites github.io) alors que `github.com` répond : c'est un problème de routage local, pas du dépôt. Le lien reste valable ailleurs.
+- **Vercel** (`vercel.json` à la racine : assemble `web/` + `samples/events.json` dans `dist/`) : importer le dépôt `HmkSenpai/wiresong` depuis le dashboard Vercel, aucun réglage — chaque push redéploie.
+- **Serveur local** : `python -m http.server 8000` à la racine, puis http://localhost:8000/web/ — la démo de secours, celle qui marche toujours (et la vidéo de secours reste le dernier recours, cf. `AGENTS.md` §11).
+
+Les CDN de fichiers GitHub (jsDelivr, Statically…) ne sont **pas** une alternative pour la page : ils servent le HTML en texte brut, l'application ne se lance pas.
 
 ## Licence
 
