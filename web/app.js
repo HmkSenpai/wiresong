@@ -202,6 +202,10 @@
       if (name.endsWith(".json")) {
         doc = JSON.parse(await file.text());
       } else {
+        // La lecture est synchrone : laisser le statut se peindre avant
+        // un gros fichier (18 Mo et au-delà prennent une seconde ou deux).
+        setStatus("Lecture de " + (file.size / 1e6).toFixed(1) + " Mo dans le navigateur…");
+        await new Promise(function (r) { setTimeout(r, 30); });
         doc = window.WiresongPcap.parseCapture(await file.arrayBuffer());
       }
       if (loadDocument(doc, "file")) {

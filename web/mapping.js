@@ -79,21 +79,25 @@
 
   // §5 : score de tension S - fenêtre glissante 1 s, min. 10 paquets,
   // lissage alpha 0.5 (montée) / 0.1 (descente), pas de 0,25 s.
+  // Fenêtre maintenue en deux curseurs (ajouts/retraits) : O(événements +
+  // pas) au lieu de O(événements × pas) — indispensable sur les grosses
+  // captures, où l'ancienne boucle quadratique gelait la page.
   function tensionSeries(events) {
     if (!events.length) return [];
-    var duration = events[events.length - 1].t;
+    var sorted = events.slice().sort(function (a, b) { return a.t - b.t; });
+    var duration = sorted[sorted.length - 1].t;
     var series = [], s = 0;
+    var left = 0, right = 0, n = 0, nScan = 0, nErr = 0;
+    function add(e, delta) {
+      n += delta;
+      var a = e.anomaly || [];
+      if (a.indexOf("scan") >= 0) nScan += delta;
+      if (a.indexOf("reset") >= 0 || a.indexOf("retransmission") >= 0 ||
+          a.indexOf("unreachable") >= 0) nErr += delta;
+    }
     for (var t = 0; t <= duration + 1e-9; t += 0.25) {
-      var n = 0, nScan = 0, nErr = 0, i, e, a;
-      for (i = 0; i < events.length; i++) {
-        e = events[i];
-        if (e.t < t - 1 || e.t > t) continue;
-        n++;
-        a = e.anomaly || [];
-        if (a.indexOf("scan") >= 0) nScan++;
-        if (a.indexOf("reset") >= 0 || a.indexOf("retransmission") >= 0 ||
-            a.indexOf("unreachable") >= 0) nErr++;
-      }
+      while (right < sorted.length && sorted[right].t <= t) { add(sorted[right], 1); right++; }
+      while (left < right && sorted[left].t < t - 1) { add(sorted[left], -1); left++; }
       var brut = n < 10 ? 0 : Math.min(1, Math.max(0, (nScan / n) * 1.0 + (nErr / n) * 1.5));
       var alpha = brut > s ? 0.5 : 0.1;
       s = s + alpha * (brut - s);

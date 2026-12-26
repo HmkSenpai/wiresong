@@ -248,11 +248,18 @@
       }
 
       if (pkt.dport != null) {
-        var window = recentPorts[pkt.src] || (recentPorts[pkt.src] = []);
-        window.push({ t: t, dport: pkt.dport });
-        while (window.length && window[0].t < t - SCAN_WINDOW_S) window.shift();
-        var distinct = new Set(window.map(function (w) { return w.dport; }));
-        if (distinct.size >= SCAN_DISTINCT_PORTS) anomaly.push("scan");
+        // Fenêtre glissante par source, ports comptés en O(1) par paquet
+        // (l'ancien Set reconstruit à chaque paquet explosait en rafale).
+        var w = recentPorts[pkt.src] ||
+          (recentPorts[pkt.src] = { queue: [], head: 0, counts: {}, distinct: 0 });
+        w.queue.push({ t: t, dport: pkt.dport });
+        if ((w.counts[pkt.dport] = (w.counts[pkt.dport] || 0) + 1) === 1) w.distinct++;
+        while (w.head < w.queue.length && w.queue[w.head].t < t - SCAN_WINDOW_S) {
+          var old = w.queue[w.head++].dport;
+          if (--w.counts[old] === 0) w.distinct--;
+        }
+        if (w.head > 1024) { w.queue = w.queue.slice(w.head); w.head = 0; }
+        if (w.distinct >= SCAN_DISTINCT_PORTS) anomaly.push("scan");
       }
 
       events.push({

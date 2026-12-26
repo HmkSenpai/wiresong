@@ -105,11 +105,17 @@ def packets_to_events(packets):
             seen_seq.add(key)
 
         if dport is not None:
-            window = recent_ports.setdefault(str(layer.src), deque())
+            # Fenêtre par source avec compteur de ports distincts en O(1)
+            # (reconstruire l'ensemble à chaque paquet coûtait O(fenêtre)).
+            window, counts = recent_ports.setdefault(str(layer.src), (deque(), {}))
             window.append((t, dport))
+            counts[dport] = counts.get(dport, 0) + 1
             while window and window[0][0] < t - SCAN_WINDOW_S:
-                window.popleft()
-            if len({p for _, p in window}) >= SCAN_DISTINCT_PORTS:
+                _, old = window.popleft()
+                counts[old] -= 1
+                if counts[old] == 0:
+                    del counts[old]
+            if len(counts) >= SCAN_DISTINCT_PORTS:
                 anomaly.append("scan")
 
         events.append({
