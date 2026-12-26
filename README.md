@@ -4,7 +4,7 @@
 
 > Avant les câbles et TCP/IP, les tambours de signal - comme le *nkul* des Beti - faisaient déjà circuler l'information par le rythme. Wiresong redonne une voix au réseau.
 
-**Démo en ligne : https://hmksenpai.github.io/wiresong/** (GitHub Pages — injoignable depuis certains réseaux, voir « Hébergement »)
+**Démo en ligne : https://wiresong.vercel.app** (Vercel — secours : https://hmksenpai.github.io/wiresong/, voir « Hébergement »)
 
 Projet créé pour **InnovArt 2027 - Art and Technology Hack Day** (soumission le 2 janvier 2027).
 
@@ -103,7 +103,7 @@ Inspirations pour la visualisation (motifs adaptés, code original) : [packet_ra
 Trois voies, toutes automatiques à chaque push sur `main` :
 
 - **GitHub Pages** (`.github/workflows/pages.yml`) : https://hmksenpai.github.io/wiresong/ — le domaine `*.github.io` est injoignable depuis le réseau utilisé pour développer (timeout confirmé, aussi sur d'autres sites github.io) alors que `github.com` répond : c'est un problème de routage local, pas du dépôt. Le lien reste valable ailleurs.
-- **Vercel** (`vercel.json` à la racine : assemble `web/` + `samples/events.json` dans `dist/`) : importer le dépôt `HmkSenpai/wiresong` depuis le dashboard Vercel, aucun réglage — chaque push redéploie.
+- **Vercel** (`vercel.json` à la racine : assemble `web/` + `samples/events.json` dans `dist/`, `"framework": null` pour empêcher la détection Python due à `requirements.txt`) : https://wiresong.vercel.app — projet importé depuis le dépôt `HmkSenpai/wiresong`, chaque push redéploie.
 - **Serveur local** : `python -m http.server 8000` à la racine, puis http://localhost:8000/web/ — la démo de secours, celle qui marche toujours (et la vidéo de secours reste le dernier recours, cf. `AGENTS.md` §11).
 
 Les CDN de fichiers GitHub (jsDelivr, Statically…) ne sont **pas** une alternative pour la page : ils servent le HTML en texte brut, l'application ne se lance pas.
