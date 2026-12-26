@@ -17,6 +17,7 @@
     paused: false,
     audioReady: false,
     source: null, // "demo" | "file"
+    viewMode: "map", // "map" | "abstract"
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -57,6 +58,12 @@
   }
 
   function startPlayback(offset) {
+    // Départ depuis le début (premier lancement ou réécoute après fin) :
+    // le visuel doit repartir de zéro, sinon son curseur reste au bout
+    // du planning et plus rien ne se dessine pendant que l'audio joue.
+    if (!offset && window.WiresongVisual.restartPlayback) {
+      window.WiresongVisual.restartPlayback();
+    }
     var visuals = state.schedule.visuals;
     var vi = 0, lastEvent = null;
     window.WiresongAudio.play(state.schedule, state.tension, function (t, s) {
@@ -217,9 +224,33 @@
     window.addEventListener("drop", function (ev) { ev.preventDefault(); });
   }
 
+  function applyViewMode(mode) {
+    if (mode !== "abstract") mode = "map";
+    state.viewMode = mode;
+    if (window.WiresongVisual.setMode) window.WiresongVisual.setMode(mode);
+    document.querySelectorAll("[data-view-mode]").forEach(function (btn) {
+      var active = btn.getAttribute("data-view-mode") === mode;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    $("stageLabel").textContent = mode === "abstract"
+      ? "Réseau abstrait - flux & tension"
+      : "Carte du réseau";
+    try { localStorage.setItem("wiresong.viewMode", mode); } catch (err) { /* mode éphémère */ }
+  }
+
   function wire() {
     $("playbtn").addEventListener("click", onPlayClick);
     wireDrop();
+
+    document.querySelectorAll("[data-view-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyViewMode(btn.getAttribute("data-view-mode"));
+      });
+    });
+    var savedMode = null;
+    try { savedMode = localStorage.getItem("wiresong.viewMode"); } catch (err) { /* ignore */ }
+    applyViewMode(savedMode || "map");
 
     $("fileinput").addEventListener("change", function (ev) {
       loadCaptureFile(ev.target.files[0]);

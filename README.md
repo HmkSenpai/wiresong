@@ -77,7 +77,7 @@ wiresong/
     ├── index.html          # page + contrôles
     ├── mapping.js          # règles §§1-5 : gammes, fusion, tension (pur, testé)
     ├── audio.js            # voix Tone.js, effets d'anomalies, limiter (§§3-6)
-    ├── visual.js           # carte du réseau en flux animé (§3 couleurs, §4 effets)
+    ├── visual.js           # deux rendus : carte du réseau + mode abstrait (§3 couleurs, §4 effets)
     ├── pcap.js             # lecture .pcap/.pcapng dans le navigateur
     └── app.js              # chargement (démo, .pcap, .json), glisser-déposer, lecture
 ```
@@ -96,7 +96,7 @@ node --test tests/    # 16 tests : degrés/octaves, fusion, tension S, parseur p
 
 Développé pour InnovArt 2027. **Déclaration d'utilisation de l'IA** : ce projet a été codé avec l'aide d'un assistant IA (agent de code), conformément aux règles du projet (`AGENTS.md` §3) ; la conception du mapping (`MAPPING_RULES.md`), le choix des règles musicales et la soutenance restent humains. Bibliothèques : [Tone.js](https://tonejs.github.io/) (audio), [p5.js](https://p5js.org/) (visuel), [scapy](https://scapy.net/) (extraction) - toutes sous leurs licences respectives, chargées depuis CDN pour le web.
 
-Inspirations pour la visualisation (motifs adaptés, code original) : [packet_radar](https://github.com/zz85/packet_radar) (paquets animés entre hôtes), [packet-highway](https://github.com/eric-rolph/packet-highway) (paquets de contrôle signalés, classes de service), [PcapViz](https://github.com/1ultimat3/PcapViz) et [network-traffic-visualization](https://github.com/webpro255/network-traffic-visualization) (graphes de nœuds/liens, couleur par protocole).
+Inspirations pour la visualisation (motifs adaptés, code original) : [packet_radar](https://github.com/zz85/packet_radar) (paquets animés entre hôtes), [packet-highway](https://github.com/eric-rolph/packet-highway) (paquets de contrôle signalés, classes de service), [PcapViz](https://github.com/1ultimat3/PcapViz) et [network-traffic-visualization](https://github.com/webpro255/network-traffic-visualization) (graphes de nœuds/liens, couleur par protocole). Le mode **Abstrait** (champ de flux, traînées, anneaux) s'inspire des moteurs visuels temps réel du navigateur — [Hydra](https://github.com/hydra-synth/hydra) (synthèse vidéo live) et [WebGL-Fluid-Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation) (particules influencées dans un champ) — réécrit en p5 pour rester synchronisé au paquet près ; le sélecteur **Affichage** bascule entre les deux modes, y compris en pleine lecture, et le choix est mémorisé.
 
 ## Licence
 

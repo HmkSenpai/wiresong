@@ -66,6 +66,11 @@
   .filebtn input { display: none; }
   .drop-note { color: var(--mut); font-size: 12.5px; }
 
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--panel); }
+  .seg button { border: 0; background: transparent; color: var(--mut); padding: 8px 14px; cursor: pointer; font-size: 12.5px; }
+  .seg button.active { background: var(--cyan); color: #04222f; font-weight: 700; }
+  .seg button:focus-visible { outline: 2px solid var(--txt); outline-offset: -2px; }
+
   .settings { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: end; margin: 12px 0 2px; }
   .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mut); }
   .field input[type="range"] { width: 150px; accent-color: var(--cyan); }
@@ -101,7 +106,7 @@
 <main>
   <section class="stage" id="stage" aria-label="Visualisation du réseau">
     <div id="visual"></div>
-    <div class="stage-label mono">Carte du réseau</div>
+    <div class="stage-label mono" id="stageLabel">Carte du réseau</div>
     <div class="stage-tension" aria-label="Tension du réseau">
       <div class="cap mono">tension</div>
       <div class="num" id="tensionval">0.00</div>
@@ -118,7 +123,7 @@
     <span><i class="dot" style="background:#4ade80"></i>HTTP</span>
     <span><i class="dot" style="background:#94a3b8"></i>TCP</span>
     <span><i class="dot" style="background:#fb923c"></i>ICMP</span>
-    <span>anneau = connexion · croix rouge = reset</span>
+    <span>anneau = connexion · éclat rouge = anomalie</span>
   </p>
 
   <div class="transport">
@@ -130,6 +135,12 @@
   </div>
 
   <div class="settings">
+    <div class="field"><span>Affichage</span>
+      <div class="seg" role="group" aria-label="Mode d'affichage">
+        <button type="button" data-view-mode="map" class="active" aria-pressed="true">Carte réseau</button>
+        <button type="button" data-view-mode="abstract" aria-pressed="false">Abstrait</button>
+      </div>
+    </div>
     <label class="field">Tempo - <span id="bpmval">110 BPM</span>
       <input id="bpm" type="range" min="60" max="180" step="5" value="110">
     </label>
@@ -162,8 +173,8 @@
 <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
 <script src="mapping.js?v=20261226-v4"></script>
 <script src="audio.js?v=20261226-v4"></script>
-<script src="visual.js?v=20261226-v3"></script>
+<script src="visual.js?v=20261226-v5"></script>
 <script src="pcap.js?v=20261226-v3"></script>
-<script src="app.js?v=20261226-v3"></script>
+<script src="app.js?v=20261226-v5"></script>
 </body>
 </html>
