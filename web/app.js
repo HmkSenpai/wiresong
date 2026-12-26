@@ -1,8 +1,10 @@
 /*
  * app.js — un seul geste principal : « Écouter ».
  * Le clic charge les données si besoin, débloque l'audio (Tone.start()
- * exige un geste utilisateur) puis lance la lecture. Charger un fichier
- * ne lance jamais la lecture tout seul.
+ * exige un geste utilisateur) puis lance la lecture.
+ * Un .pcap / .pcapng / events.json peut aussi être ouvert tel quel
+ * (lu dans le navigateur par pcap.js) ou glissé sur le visuel ;
+ * l'ouvrir ne lance jamais la lecture tout seul.
  */
 (function () {
   "use strict";
@@ -46,10 +48,34 @@
     if (state.playing && restart) startPlayback(0);
   }
 
+  function formatTicker(e) {
+    if (!e) return "—";
+    var a = (e.anomaly || []).filter(function (x) { return x !== "syn" && x !== "fin"; });
+    var flags = e.flags ? " " + e.flags : "";
+    var warn = a.length ? " · " + a.join(" + ") : "";
+    return e.proto + flags + " · " + e.src + " → " + e.dst + " · " + (e.payload || 0) + " o" + warn;
+  }
+
   function startPlayback(offset) {
+    var visuals = state.schedule.visuals;
+    var vi = 0, lastEvent = null;
     window.WiresongAudio.play(state.schedule, state.tension, function (t, s) {
       $("tensionbar").style.width = Math.round(s * 100) + "%";
-      $("tensionval").textContent = s.toFixed(2);
+      var tv = $("tensionval");
+      tv.textContent = s.toFixed(2);
+      tv.style.color = s >= 0.2 ? "#f87171" : "";
+      while (vi < visuals.length && visuals[vi].time <= t) {
+        lastEvent = visuals[vi].event;
+        vi++;
+      }
+      if (lastEvent) {
+        var ticker = $("ticker");
+        var text = formatTicker(lastEvent);
+        if (ticker.textContent !== text) {
+          ticker.textContent = text;
+          ticker.classList.toggle("alert", M.hasTrueAnomaly(lastEvent));
+        }
+      }
     }, function () {
       state.playing = false;
       state.paused = false;
@@ -92,12 +118,13 @@
     state.source = source;
     showSummary(doc);
     rebuild(false);
+    $("ticker").textContent = "—";
+    $("ticker").classList.remove("alert");
     refreshButton();
     return true;
   }
 
-  // Démo versionnée dans samples/ : deux chemins selon l'hébergement
-  // (racine du dépôt en local, racine du site sur GitHub Pages).
+  // Démo versionnée dans samples/ : deux chemins selon l'hébergement.
   function loadDemo() {
     var candidates = ["samples/events.json", "../samples/events.json"];
     var tryNext = function (i) {
@@ -125,7 +152,7 @@
       return;
     }
     try {
-      // Ordre : données d'abord si elles manquent (rapide), sinon audio
+      // Données d'abord si elles manquent (rapide), sinon audio
       // immédiatement dans le geste pour ne pas le laisser expirer.
       if (!state.document) {
         setStatus("Chargement de la démo…");
@@ -140,31 +167,65 @@
     startPlayback(state.paused ? window.WiresongAudio.now() : 0);
   }
 
+  // Fichier choisi ou lâché : .pcap/.pcapng lu ici, .json (events.json) tel quel.
+  async function loadCaptureFile(file) {
+    if (!file) return;
+    var name = (file.name || "").toLowerCase();
+    try {
+      var doc;
+      if (name.endsWith(".json")) {
+        doc = JSON.parse(await file.text());
+      } else {
+        doc = window.WiresongPcap.parseCapture(await file.arrayBuffer());
+      }
+      if (loadDocument(doc, "file")) {
+        state.paused = false;
+        refreshButton();
+        setStatus(doc.summary.packets + " paquets chargés, rien ne joue encore. " +
+          "Clique sur « Écouter ma capture ».");
+      }
+    } catch (err) {
+      setStatus(name.endsWith(".json")
+        ? "Ce fichier JSON est illisible."
+        : "Ce .pcap n'a pas pu être lu ici. Essaie un .pcap exporté de Wireshark, " +
+          "ou convertis-le avec pcap_to_events.py (voir le README).");
+    }
+  }
+
+  function wireDrop() {
+    var stage = $("stage");
+    var depth = 0;
+    ["dragenter", "dragover"].forEach(function (type) {
+      stage.addEventListener(type, function (ev) {
+        ev.preventDefault();
+        depth++;
+        stage.classList.add("dragging");
+      });
+    });
+    stage.addEventListener("dragleave", function () {
+      if (--depth <= 0) { depth = 0; stage.classList.remove("dragging"); }
+    });
+    stage.addEventListener("drop", function (ev) {
+      ev.preventDefault();
+      depth = 0;
+      stage.classList.remove("dragging");
+      var file = ev.dataTransfer && ev.dataTransfer.files[0];
+      loadCaptureFile(file);
+    });
+    // Empêche le navigateur d'ouvrir le fichier lâché hors de la zone.
+    window.addEventListener("dragover", function (ev) { ev.preventDefault(); });
+    window.addEventListener("drop", function (ev) { ev.preventDefault(); });
+  }
+
   function wire() {
     $("playbtn").addEventListener("click", onPlayClick);
+    wireDrop();
 
     $("fileinput").addEventListener("change", function (ev) {
-      var file = ev.target.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function () {
-        var doc;
-        try { doc = JSON.parse(reader.result); }
-        catch (err) {
-          setStatus("Fichier illisible : ce n'est pas du JSON valide.");
-          return;
-        }
-        if (loadDocument(doc, "file")) {
-          state.paused = false;
-          refreshButton();
-          setStatus("Capture chargée, rien ne joue encore. Clique sur « Écouter ma capture ».");
-        }
-      };
-      reader.readAsText(file);
+      loadCaptureFile(ev.target.files[0]);
+      ev.target.value = ""; // permet de recharger le même fichier ensuite
     });
 
-    // Tempo / gamme / vitesse : reconstruit le planning. En lecture,
-    // on repart du début pour entendre l'effet immédiatement.
     ["bpm", "scale", "speed"].forEach(function (id) {
       $(id).addEventListener("change", function () {
         $("bpmval").textContent = $("bpm").value + " BPM";

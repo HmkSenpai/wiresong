@@ -4,56 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wiresong — le réseau devient musique</title>
-<meta name="description" content="Wiresong transforme une capture réseau (.pcap) en musique : trafic sain = harmonie, scan de ports = dissonance.">
+<meta name="description" content="Wiresong transforme une capture réseau (.pcap) en musique : trafic sain = harmonie, scan de ports = dissonance. Glisse ton .pcap, écoute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: dark; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0a0c12; color: #e5e9f0; }
-  header, main, footer { max-width: 1100px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
-  header { padding-top: 22px; padding-bottom: 6px; }
-  main { padding-top: 10px; padding-bottom: 20px; }
-  h1 { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: .02em; }
-  h1 .logo { color: #38bdf8; }
-  p.lede { margin: 0; color: #a8b2c1; }
-  #visual { height: 420px; border: 1px solid #263041; border-radius: 10px; overflow: hidden; background: #0a0c12; }
+  :root {
+    color-scheme: dark;
+    --ink: #06080d; --panel: #0a0e16; --line: #1c2735;
+    --txt: #e6edf7; --mut: #8b98ac; --cyan: #38bdf8; --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--txt);
+         font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+
+  .topbar { max-width: 1160px; margin: 0 auto; padding: 20px 24px 14px;
+            display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .wordmark { font-size: 27px; font-weight: 700; letter-spacing: .14em; }
+  .wordmark .song { color: var(--cyan); }
+  .tagline { color: var(--mut); font-size: 13.5px; margin-left: 16px; }
+  .meta { text-align: right; font-size: 11px; color: var(--mut); line-height: 1.5; white-space: nowrap; }
+  .meta b { color: var(--txt); font-weight: 600; }
+
+  main, footer { max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  main { padding-bottom: 8px; }
+
+  .stage { position: relative; border: 1px solid var(--line); border-radius: 14px;
+           overflow: hidden; background: var(--panel); }
+  .stage.dragging { box-shadow: inset 0 0 0 2px var(--cyan); }
+  #visual { height: 470px; }
   #visual canvas { display: block; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: .8rem; color: #8b98ac; }
+  .stage-label { position: absolute; top: 14px; left: 16px; pointer-events: none;
+                 font-size: 11px; color: #64748b; letter-spacing: .06em; }
+  .stage-tension { position: absolute; top: 10px; right: 16px; pointer-events: none; text-align: right; }
+  .stage-tension .cap { font-size: 10px; color: var(--mut); letter-spacing: .14em; }
+  .stage-tension .num { font-size: 32px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stage-tension .track { width: 132px; height: 3px; background: #1e293b; margin-left: auto; margin-top: 3px; }
+  .stage-tension .fill { height: 100%; width: 0%; background: var(--red); transition: width .12s linear; }
+  .ticker { position: absolute; left: 16px; bottom: 12px; pointer-events: none;
+            font-size: 11.5px; color: #a5b4c8; background: rgba(6,8,13,.55);
+            padding: 4px 9px; border-radius: 6px; max-width: calc(100% - 32px);
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ticker.alert { color: #fca5a5; }
+  .drop-hint { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+               background: rgba(6,8,13,.72); color: var(--cyan); font-size: 15px; opacity: 0; transition: opacity .15s; }
+  .stage.dragging .drop-hint { opacity: 1; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 12px; color: var(--mut); }
   .legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; }
 
-  .transport { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 16px 0 6px; }
-  button { font: inherit; }
-  #playbtn { background: #1d4ed8; color: #fff; border: 0; border-radius: 10px; padding: 14px 28px; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
-  #playbtn:hover { background: #2563eb; }
-  #playbtn:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
-  .filebtn { background: #263041; color: #e5e9f0; border-radius: 10px; padding: 11px 18px; cursor: pointer; font-size: .95rem; }
-  .filebtn:hover { background: #33415c; }
+  .transport { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 18px 0 4px; }
+  button, select, input { font: inherit; }
+  #playbtn { background: var(--cyan); color: #04222f; border: 0; border-radius: 999px;
+             padding: 15px 32px; font-size: 1.06rem; font-weight: 700; cursor: pointer; }
+  #playbtn:hover { background: #7dd3fc; }
+  #playbtn:focus-visible, select:focus-visible, .filebtn:focus-visible { outline: 2px solid var(--txt); outline-offset: 2px; }
+  .filebtn { border: 1px solid var(--line); color: var(--txt); border-radius: 999px;
+             padding: 12px 20px; cursor: pointer; font-size: .95rem; background: transparent; }
+  .filebtn:hover { border-color: var(--cyan); color: var(--cyan); }
   .filebtn input { display: none; }
-  .tension { flex: 1 1 200px; min-width: 180px; font-size: .85rem; color: #a8b2c1; }
-  .tension .track { height: 8px; background: #232b3a; border-radius: 4px; overflow: hidden; margin-top: 4px; }
-  .tension .fill { height: 100%; width: 0%; background: #ef4444; transition: width .12s linear; }
+  .drop-note { color: var(--mut); font-size: 12.5px; }
 
-  .settings { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: end; margin: 8px 0 4px; }
-  .field { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: #a8b2c1; }
-  .field input[type="range"] { width: 150px; }
-  select { font: inherit; background: #141a26; color: #e5e9f0; border: 1px solid #33415c; border-radius: 6px; padding: 6px 8px; }
+  .settings { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: end; margin: 12px 0 2px; }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--mut); }
+  .field input[type="range"] { width: 150px; accent-color: var(--cyan); }
+  select { background: var(--panel); color: var(--txt); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
 
-  #status { color: #93c5fd; min-height: 1.2em; margin: 8px 0 2px; }
-  #summary { white-space: pre-line; color: #8b98ac; font-size: .85rem; margin: 2px 0 0; }
-  footer { color: #71809a; font-size: .82rem; padding-top: 4px; padding-bottom: 26px; }
-  a { color: #7dd3fc; }
+  #status { color: #7dd3fc; font-size: 13px; min-height: 1.3em; margin: 12px 0 2px; }
+  #summary { white-space: pre-line; color: var(--mut); font-size: 12px; margin: 0; }
+  footer { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; padding-bottom: 26px;
+           color: var(--mut); font-size: 12px; }
+  footer a { color: var(--cyan); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
   @media (max-width: 640px) {
-    #visual { height: 320px; }
+    #visual { height: 340px; }
+    .tagline { display: none; }
+    .stage-tension .num { font-size: 24px; }
     #playbtn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
   }
 </style>
 </head>
 <body>
-<header>
-  <h1><span class="logo">Wire</span>song</h1>
-  <p class="lede">Une capture réseau devient musique : trafic sain, ça sonne juste ; scan de ports, ça détonne.</p>
+<header class="topbar">
+  <div>
+    <span class="wordmark">WIRE<span class="song">SONG</span></span>
+    <span class="tagline">le réseau devient musique</span>
+  </div>
+  <div class="meta mono">InnovArt 2027 — art &amp; technologie<br><b>démo · 16 secondes</b></div>
 </header>
 
 <main>
-  <div id="visual"></div>
+  <section class="stage" id="stage" aria-label="Visualisation du réseau">
+    <div id="visual"></div>
+    <div class="stage-label mono">Carte du réseau</div>
+    <div class="stage-tension" aria-label="Tension du réseau">
+      <div class="cap mono">tension</div>
+      <div class="num" id="tensionval">0.00</div>
+      <div class="track"><div class="fill" id="tensionbar"></div></div>
+    </div>
+    <div class="ticker mono" id="ticker">—</div>
+    <div class="drop-hint">Lâche ton .pcap pour le lire ici, dans le navigateur</div>
+  </section>
 
   <p class="legend" aria-label="Couleur des paquets selon le protocole">
     <span><i class="dot" style="background:#38bdf8"></i>TLS</span>
@@ -62,17 +118,15 @@
     <span><i class="dot" style="background:#4ade80"></i>HTTP</span>
     <span><i class="dot" style="background:#94a3b8"></i>TCP</span>
     <span><i class="dot" style="background:#fb923c"></i>ICMP</span>
-    <span>anneau blanc = connexion ouverte/fermée · croix rouge = reset</span>
+    <span>anneau = connexion · croix rouge = reset</span>
   </p>
 
   <div class="transport">
     <button id="playbtn" type="button">Écouter la démo</button>
-    <label class="filebtn" for="fileinput">Charger ma capture (.json)
-      <input id="fileinput" type="file" accept=".json,application/json">
+    <label class="filebtn" for="fileinput" tabindex="0">Ouvrir un .pcap
+      <input id="fileinput" type="file" accept=".pcap,.pcapng,.cap,.json">
     </label>
-    <div class="tension">Tension du réseau — <span id="tensionval">0.00</span>
-      <div class="track"><div class="fill" id="tensionbar"></div></div>
-    </div>
+    <span class="drop-note">ou glisse ton .pcap sur le visuel — lu ici, rien n'est envoyé</span>
   </div>
 
   <div class="settings">
@@ -95,19 +149,21 @@
     </label>
   </div>
 
-  <p id="status">Prêt — clique sur « Écouter la démo » (16 secondes).</p>
-  <p id="summary"></p>
+  <p id="status" class="mono">Prêt — clique sur « Écouter la démo » (16 secondes).</p>
+  <p id="summary" class="mono"></p>
 </main>
 
 <footer>
-  Wiresong — InnovArt 2027 · <a href="https://github.com/HmkSenpai/wiresong">code source</a> · licence MIT · code assisté par IA, déclaré dans le README.
+  Wiresong · InnovArt 2027 · licence MIT · code assisté par IA, déclaré dans le
+  <a href="https://github.com/HmkSenpai/wiresong">README</a> — conversion `.pcap → events.json` possible en local avec `pcap_to_events.py`.
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/tone@15.0.4/build/Tone.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
-<script src="mapping.js?v=20261226-ux1"></script>
-<script src="audio.js?v=20261226-ux1"></script>
-<script src="visual.js?v=20261226-viz4"></script>
-<script src="app.js?v=20261226-ux1"></script>
+<script src="mapping.js?v=20261226-v3"></script>
+<script src="audio.js?v=20261226-v3"></script>
+<script src="visual.js?v=20261226-v3"></script>
+<script src="pcap.js?v=20261226-v3"></script>
+<script src="app.js?v=20261226-v3"></script>
 </body>
 </html>

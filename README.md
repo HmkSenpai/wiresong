@@ -13,12 +13,16 @@ Projet créé pour **InnovArt 2027 — Art and Technology Hack Day** (soumission
 ## Écouter la démo (rien à installer)
 
 1. Ouvre la [démo en ligne](https://hmksenpai.github.io/wiresong/).
-2. Clique **« Charger la démo »** puis **« Démarrer (audio) »** (le navigateur exige un clic avant tout son), puis **Lecture**.
+2. Clique **« Écouter la démo »** — un seul clic : la démo se charge, le son se débloque (le navigateur l'exige) et la lecture démarre.
 3. Tu entends d'abord un trafic TLS/DNS calme et harmonieux. À ~8 s, un **scan de 100 ports** casse l'harmonie : notes hors gamme, distorsion qui monte avec le score de tension S, couleur d'alerte à l'écran. Puis retour au calme.
 
 Contrôles : tempo (défaut 110 BPM), choix de la gamme (pentatonique mineure/majeure, hirajoshi), vitesse de lecture ×1/×4/×16.
 
 ## Ta propre capture
+
+**Directement dans la page (recommandé)** : glisse ton fichier `.pcap` ou `.pcapng` sur le visuel, ou clique « Ouvrir un .pcap ». Il est lu **dans ton navigateur** (`web/pcap.js`, mêmes règles de détection que le script Python) — rien n'est envoyé sur un serveur. Clique ensuite sur « Écouter ma capture ».
+
+**Via le script Python** (pour archiver le JSON ou traiter un gros fichier) :
 
 ```bash
 pip install -r requirements.txt   # scapy (Python 3.10+)
@@ -67,19 +71,20 @@ wiresong/
 ├── pcap_to_events.py       # extraction .pcap/.pcapng -> events.json (+ --demo)
 ├── requirements.txt        # scapy
 ├── samples/events.json     # démo synthétique versionnée (calme puis scan)
-├── tests/mapping.test.js   # tests du mapping (Node, aucune dépendance)
+├── tests/                  # mapping + parseur pcap (Node, aucune dépendance)
 └── web/
     ├── index.html          # page + contrôles
     ├── mapping.js          # règles §§1-5 : gammes, fusion, tension (pur, testé)
     ├── audio.js            # voix Tone.js, effets d'anomalies, limiter (§§3-6)
-    ├── visual.js           # visuel p5.js synchronisé (§3 couleurs, §4 effets)
-    └── app.js              # chargement des données, lecture/pause, vitesses
+    ├── visual.js           # carte du réseau en flux animé (§3 couleurs, §4 effets)
+    ├── pcap.js             # lecture .pcap/.pcapng dans le navigateur
+    └── app.js              # chargement (démo, .pcap, .json), glisser-déposer, lecture
 ```
 
 ## Tests
 
 ```bash
-node --test tests/    # 13 tests : degrés/octaves, fusion, tension S, plafonds…
+node --test tests/    # 16 tests : degrés/octaves, fusion, tension S, parseur pcap/pcapng (parité avec scapy)
 ```
 
 ## Confidentialité
