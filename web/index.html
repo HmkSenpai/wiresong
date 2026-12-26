@@ -16,6 +16,8 @@
   p.lede { margin: 0; color: #a8b2c1; }
   #visual { height: 420px; border: 1px solid #263041; border-radius: 10px; overflow: hidden; background: #0a0c12; }
   #visual canvas { display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: .8rem; color: #8b98ac; }
+  .legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; }
 
   .transport { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 16px 0 6px; }
   button { font: inherit; }
@@ -52,6 +54,16 @@
 
 <main>
   <div id="visual"></div>
+
+  <p class="legend" aria-label="Couleur des paquets selon le protocole">
+    <span><i class="dot" style="background:#38bdf8"></i>TLS</span>
+    <span><i class="dot" style="background:#a78bfa"></i>UDP</span>
+    <span><i class="dot" style="background:#facc15"></i>DNS</span>
+    <span><i class="dot" style="background:#4ade80"></i>HTTP</span>
+    <span><i class="dot" style="background:#94a3b8"></i>TCP</span>
+    <span><i class="dot" style="background:#fb923c"></i>ICMP</span>
+    <span>anneau blanc = connexion ouverte/fermée · croix rouge = reset</span>
+  </p>
 
   <div class="transport">
     <button id="playbtn" type="button">Écouter la démo</button>
@@ -95,7 +107,7 @@
 <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
 <script src="mapping.js?v=20261226-ux1"></script>
 <script src="audio.js?v=20261226-ux1"></script>
-<script src="visual.js?v=20261226-ux1"></script>
+<script src="visual.js?v=20261226-viz4"></script>
 <script src="app.js?v=20261226-ux1"></script>
 </body>
 </html>

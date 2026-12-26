@@ -90,6 +90,8 @@ node --test tests/    # 13 tests : degrés/octaves, fusion, tension S, plafonds�
 
 Développé pour InnovArt 2027. **Déclaration d'utilisation de l'IA** : ce projet a été codé avec l'aide d'un assistant IA (agent de code), conformément aux règles du projet (`AGENTS.md` §3) ; la conception du mapping (`MAPPING_RULES.md`), le choix des règles musicales et la soutenance restent humains. Bibliothèques : [Tone.js](https://tonejs.github.io/) (audio), [p5.js](https://p5js.org/) (visuel), [scapy](https://scapy.net/) (extraction) — toutes sous leurs licences respectives, chargées depuis CDN pour le web.
 
+Inspirations pour la visualisation (motifs adaptés, code original) : [packet_radar](https://github.com/zz85/packet_radar) (paquets animés entre hôtes), [Network-Sonification](https://github.com/dmeldrum6/Network-Sonification) (sonification réseau temps réel), [packet-highway](https://github.com/eric-rolph/packet-highway) (paquets de contrôle signalés, classes de service), [PcapViz](https://github.com/1ultimat3/PcapViz) et [network-traffic-visualization](https://github.com/webpro255/network-traffic-visualization) (graphes de nœuds/liens, couleur par protocole).
+
 ## Licence
 
 MIT — voir [`LICENSE`](LICENSE).
