@@ -6,6 +6,7 @@ node_modules/
 *.pcap
 *.pcapng
 !samples/*.pcap
+!tests/fixtures/*.pcapng
 events.json
 !samples/events.json
 .DS_Store
