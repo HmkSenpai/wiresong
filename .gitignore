@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.pyc
+node_modules/
+# captures locales : ne jamais versionner un trafic réel (AGENTS.md §9)
+*.pcap
+*.pcapng
+!samples/*.pcap
+events.json
+!samples/events.json
+.DS_Store

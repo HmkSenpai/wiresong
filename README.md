@@ -1,0 +1,95 @@
+# Wiresong — le réseau devient musique
+
+**Wiresong** transforme une capture réseau (fichier `.pcap` exporté de Wireshark) en musique et en visuel génératif : un réseau sain sonne harmonieux, une anomalie (scan de ports, resets, retransmissions) devient une dissonance que l'on entend et que l'on voit.
+
+> Avant les câbles et TCP/IP, les tambours de signal — comme le *nkul* des Beti — faisaient déjà circuler l'information par le rythme. Wiresong redonne une voix au réseau.
+
+**Démo en ligne : https://hmksenpai.github.io/wiresong/** (GitHub Pages)
+
+Projet créé pour **InnovArt 2027 — Art and Technology Hack Day** (soumission le 2 janvier 2027).
+
+![pipeline](https://img.shields.io/badge/pipeline-pcap%20%E2%86%92%20events.json%20%E2%86%92%20Tone.js%20%2B%20p5.js-blue)
+
+## Écouter la démo (rien à installer)
+
+1. Ouvre la [démo en ligne](https://hmksenpai.github.io/wiresong/).
+2. Clique **« Charger la démo »** puis **« Démarrer (audio) »** (le navigateur exige un clic avant tout son), puis **Lecture**.
+3. Tu entends d'abord un trafic TLS/DNS calme et harmonieux. À ~8 s, un **scan de 100 ports** casse l'harmonie : notes hors gamme, distorsion qui monte avec le score de tension S, couleur d'alerte à l'écran. Puis retour au calme.
+
+Contrôles : tempo (défaut 110 BPM), choix de la gamme (pentatonique mineure/majeure, hirajoshi), vitesse de lecture ×1/×4/×16.
+
+## Ta propre capture
+
+```bash
+pip install -r requirements.txt   # scapy (Python 3.10+)
+python pcap_to_events.py capture.pcap            # -> events.json
+python -m http.server 8000        # à la racine du dépôt
+# ouvre http://localhost:8000/web/ et charge ton events.json
+```
+
+Le mode démo génère le trafic synthétique versionné dans `samples/events.json` :
+
+```bash
+python pcap_to_events.py --demo demo.pcap   # déterministe : même sortie à chaque fois
+# (le .pcap n'est écrit que si scapy est installé ; le JSON, toujours)
+```
+
+## Comment ça marche
+
+```
+capture.pcap ──► pcap_to_events.py ──► events.json ──► web/ (Tone.js + p5.js) ──► son + visuel
+   (Wireshark)      (Python, scapy)      (données)         (navigateur)
+```
+
+| Donnée réseau | Paramètre musical |
+|---|---|
+| Protocole (TLS, UDP, DNS…) | Instrument / timbre et couleur |
+| Taille du paquet (`payload`) | Hauteur (octave bornée −1/0/+1) et volume |
+| Intervalle entre paquets | Rythme : rafales = notes courtes |
+| Port de service (`min(sport, dport)`) | Degré dans la gamme pentatonique |
+| SYN / FIN | Percussions (marqueurs rythmiques, pas des erreurs) |
+| `retransmission`, `reset`, `unreachable` | Dissonance : note désaccordée, triton après silence, chute de hauteur |
+| `scan` | Notes hors gamme (graine fixe) + distorsion pilotée par la tension S |
+
+**Règle d'or** : le trafic normal est toujours quantifié sur une **gamme pentatonique** et un **tempo** (case 16n la plus proche). Seules les anomalies ont le droit de sonner faux — c'est ce contraste qui rend l'état du réseau lisible à l'oreille. Les ACK purs ne jouent pas de mélodie (ils noieraient tout) mais comptent pour le débit et apparaissent en petits points dans le visuel.
+
+La spécification complète et normative (gammes exactes, fusion anti-saturation, score de tension S lissé, plafond de 40 notes/s, compression des silences > 2 s) est dans [`MAPPING_RULES.md`](MAPPING_RULES.md) ; le cadrage du projet dans [`AGENTS.md`](AGENTS.md).
+
+Détection d'anomalies dans `pcap_to_events.py` : `syn`/`fin` (flags TCP), `reset` (flag R), `unreachable` (ICMP type 3), `retransmission` (même séquence TCP + même taille revus), `scan` (≥ 15 ports distincts touchés par une même source en 1 s).
+
+## Structure
+
+```
+wiresong/
+├── AGENTS.md               # cadrage du projet (à lire avant de contribuer)
+├── MAPPING_RULES.md        # spécification du mapping musical (fait foi)
+├── README.md
+├── pcap_to_events.py       # extraction .pcap/.pcapng -> events.json (+ --demo)
+├── requirements.txt        # scapy
+├── samples/events.json     # démo synthétique versionnée (calme puis scan)
+├── tests/mapping.test.js   # tests du mapping (Node, aucune dépendance)
+└── web/
+    ├── index.html          # page + contrôles
+    ├── mapping.js          # règles §§1-5 : gammes, fusion, tension (pur, testé)
+    ├── audio.js            # voix Tone.js, effets d'anomalies, limiter (§§3-6)
+    ├── visual.js           # visuel p5.js synchronisé (§3 couleurs, §4 effets)
+    └── app.js              # chargement des données, lecture/pause, vitesses
+```
+
+## Tests
+
+```bash
+node --test tests/    # 13 tests : degrés/octaves, fusion, tension S, plafonds…
+```
+
+## Confidentialité
+
+**Ne publie jamais une capture d'un réseau réel** (école, entreprise, domicile) : elle contient des adresses IP et parfois des données sensibles. Le fichier de `samples/` est synthétique. Ne lance des scans que sur un réseau de test qui t'appartient. (AGENTS.md §9)
+
+## Remerciements et usage de l'IA
+
+Développé pour InnovArt 2027. **Déclaration d'utilisation de l'IA** : ce projet a été codé avec l'aide d'un assistant IA (agent de code), conformément aux règles du projet (`AGENTS.md` §3) ; la conception du mapping (`MAPPING_RULES.md`), le choix des règles musicales et la soutenance restent humains. Bibliothèques : [Tone.js](https://tonejs.github.io/) (audio), [p5.js](https://p5js.org/) (visuel), [scapy](https://scapy.net/) (extraction) — toutes sous leurs licences respectives, chargées depuis CDN pour le web.
+
+## Licence
+
+MIT — voir [`LICENSE`](LICENSE).

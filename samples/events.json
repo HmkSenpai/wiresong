@@ -1,0 +1,3412 @@
+{
+ "summary": {
+  "packets": 245,
+  "duration_s": 15.8,
+  "protocols": {
+   "DNS": 12,
+   "ICMP": 2,
+   "TCP": 150,
+   "TLS": 81
+  },
+  "anomalies": {
+   "fin": 11,
+   "reset": 50,
+   "retransmission": 1,
+   "scan": 100,
+   "syn": 111,
+   "unreachable": 2
+  }
+ },
+ "events": [
+  {
+   "t": 0.03,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43008,
+   "dport": 443,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn"
+   ]
+  },
+  {
+   "t": 0.0518,
+   "proto": "TLS",
+   "size": 60,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 43008,
+   "flags": "SA",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 0.0728,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43008,
+   "dport": 443,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 0.1065,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43008,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": []
+  },
+  {
+   "t": 0.2681,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43008,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": []
+  },
+  {
+   "t": 0.2835,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43008,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": []
+  },
+  {
+   "t": 0.3795,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43008,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": []
+  },
+  {
+   "t": 0.5347,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43008,
+   "dport": 443,
+   "flags": "FA",
+   "payload": 0,
+   "anomaly": [
+    "fin"
+   ]
+  },
+  {
+   "t": 1.1283,
+   "proto": "DNS",
+   "size": 68,
+   "src": "192.168.1.20",
+   "dst": "8.8.8.8",
+   "sport": 42115,
+   "dport": 53,
+   "flags": "",
+   "payload": 28,
+   "anomaly": []
+  },
+  {
+   "t": 1.1283,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43019,
+   "dport": 443,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn"
+   ]
+  },
+  {
+   "t": 1.1483,
+   "proto": "DNS",
+   "size": 197,
+   "src": "8.8.8.8",
+   "dst": "192.168.1.20",
+   "sport": 53,
+   "dport": 42115,
+   "flags": "",
+   "payload": 157,
+   "anomaly": []
+  },
+  {
+   "t": 1.1972,
+   "proto": "TLS",
+   "size": 60,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 43019,
+   "flags": "SA",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 1.2208,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43019,
+   "dport": 443,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 1.2674,
+   "proto": "TLS",
+   "size": 552,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43019,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 512,
+   "anomaly": []
+  },
+  {
+   "t": 1.2819,
+   "proto": "TLS",
+   "size": 54,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 43019,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 1.3529,
+   "proto": "TLS",
+   "size": 552,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43019,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 512,
+   "anomaly": []
+  },
+  {
+   "t": 1.5001,
+   "proto": "TLS",
+   "size": 940,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43019,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 900,
+   "anomaly": []
+  },
+  {
+   "t": 1.6756,
+   "proto": "TLS",
+   "size": 940,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43019,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 900,
+   "anomaly": []
+  },
+  {
+   "t": 1.6879,
+   "proto": "TLS",
+   "size": 54,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 43019,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 1.8707,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43019,
+   "dport": 443,
+   "flags": "FA",
+   "payload": 0,
+   "anomaly": [
+    "fin"
+   ]
+  },
+  {
+   "t": 2.4239,
+   "proto": "DNS",
+   "size": 70,
+   "src": "192.168.1.20",
+   "dst": "8.8.8.8",
+   "sport": 35279,
+   "dport": 53,
+   "flags": "",
+   "payload": 30,
+   "anomaly": []
+  },
+  {
+   "t": 2.4239,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43034,
+   "dport": 443,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn"
+   ]
+  },
+  {
+   "t": 2.4439,
+   "proto": "DNS",
+   "size": 184,
+   "src": "8.8.8.8",
+   "dst": "192.168.1.20",
+   "sport": 53,
+   "dport": 35279,
+   "flags": "",
+   "payload": 144,
+   "anomaly": []
+  },
+  {
+   "t": 2.498,
+   "proto": "TLS",
+   "size": 60,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 43034,
+   "flags": "SA",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 2.5474,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43034,
+   "dport": 443,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 2.7047,
+   "proto": "TLS",
+   "size": 940,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43034,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 900,
+   "anomaly": []
+  },
+  {
+   "t": 2.8228,
+   "proto": "TLS",
+   "size": 552,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43034,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 512,
+   "anomaly": []
+  },
+  {
+   "t": 2.8931,
+   "proto": "TLS",
+   "size": 552,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43034,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 512,
+   "anomaly": []
+  },
+  {
+   "t": 3.0194,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43034,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": []
+  },
+  {
+   "t": 3.2652,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43034,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": [
+    "retransmission"
+   ]
+  },
+  {
+   "t": 3.3397,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43034,
+   "dport": 443,
+   "flags": "FA",
+   "payload": 0,
+   "anomaly": [
+    "fin"
+   ]
+  },
+  {
+   "t": 3.9053,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43070,
+   "dport": 443,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn"
+   ]
+  },
+  {
+   "t": 3.9407,
+   "proto": "TLS",
+   "size": 60,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 43070,
+   "flags": "SA",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 3.9637,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43070,
+   "dport": 443,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 4.0126,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43070,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": []
+  },
+  {
+   "t": 4.0908,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43070,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": []
+  },
+  {
+   "t": 4.2611,
+   "proto": "TLS",
+   "size": 552,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43070,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 512,
+   "anomaly": []
+  },
+  {
+   "t": 4.4438,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43070,
+   "dport": 443,
+   "flags": "FA",
+   "payload": 0,
+   "anomaly": [
+    "fin"
+   ]
+  },
+  {
+   "t": 5.1938,
+   "proto": "DNS",
+   "size": 83,
+   "src": "192.168.1.20",
+   "dst": "8.8.8.8",
+   "sport": 37575,
+   "dport": 53,
+   "flags": "",
+   "payload": 43,
+   "anomaly": []
+  },
+  {
+   "t": 5.1938,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43106,
+   "dport": 443,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn"
+   ]
+  },
+  {
+   "t": 5.2138,
+   "proto": "DNS",
+   "size": 195,
+   "src": "8.8.8.8",
+   "dst": "192.168.1.20",
+   "sport": 53,
+   "dport": 37575,
+   "flags": "",
+   "payload": 155,
+   "anomaly": []
+  },
+  {
+   "t": 5.2515,
+   "proto": "TLS",
+   "size": 60,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 43106,
+   "flags": "SA",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 5.2914,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43106,
+   "dport": 443,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 5.454,
+   "proto": "TLS",
+   "size": 940,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43106,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 900,
+   "anomaly": []
+  },
+  {
+   "t": 5.6336,
+   "proto": "TLS",
+   "size": 240,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43106,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 200,
+   "anomaly": []
+  },
+  {
+   "t": 5.659,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43106,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": []
+  },
+  {
+   "t": 5.695,
+   "proto": "TLS",
+   "size": 240,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43106,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 200,
+   "anomaly": []
+  },
+  {
+   "t": 5.7768,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43106,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": []
+  },
+  {
+   "t": 5.8881,
+   "proto": "TLS",
+   "size": 940,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43106,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 900,
+   "anomaly": []
+  },
+  {
+   "t": 6.0672,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43106,
+   "dport": 443,
+   "flags": "FA",
+   "payload": 0,
+   "anomaly": [
+    "fin"
+   ]
+  },
+  {
+   "t": 6.3752,
+   "proto": "DNS",
+   "size": 102,
+   "src": "192.168.1.20",
+   "dst": "8.8.8.8",
+   "sport": 55338,
+   "dport": 53,
+   "flags": "",
+   "payload": 62,
+   "anomaly": []
+  },
+  {
+   "t": 6.3752,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43124,
+   "dport": 443,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn"
+   ]
+  },
+  {
+   "t": 6.3952,
+   "proto": "DNS",
+   "size": 196,
+   "src": "8.8.8.8",
+   "dst": "192.168.1.20",
+   "sport": 53,
+   "dport": 55338,
+   "flags": "",
+   "payload": 156,
+   "anomaly": []
+  },
+  {
+   "t": 6.449,
+   "proto": "TLS",
+   "size": 60,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 43124,
+   "flags": "SA",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 6.4726,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43124,
+   "dport": 443,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 6.5565,
+   "proto": "TLS",
+   "size": 940,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43124,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 900,
+   "anomaly": []
+  },
+  {
+   "t": 6.5796,
+   "proto": "TLS",
+   "size": 54,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 43124,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 6.7119,
+   "proto": "TLS",
+   "size": 1440,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43124,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 1400,
+   "anomaly": []
+  },
+  {
+   "t": 6.8082,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43124,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": []
+  },
+  {
+   "t": 6.869,
+   "proto": "TLS",
+   "size": 1440,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43124,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 1400,
+   "anomaly": []
+  },
+  {
+   "t": 6.905,
+   "proto": "TLS",
+   "size": 240,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43124,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 200,
+   "anomaly": []
+  },
+  {
+   "t": 7.0345,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43124,
+   "dport": 443,
+   "flags": "FA",
+   "payload": 0,
+   "anomaly": [
+    "fin"
+   ]
+  },
+  {
+   "t": 7.3349,
+   "proto": "DNS",
+   "size": 75,
+   "src": "192.168.1.20",
+   "dst": "8.8.8.8",
+   "sport": 33638,
+   "dport": 53,
+   "flags": "",
+   "payload": 35,
+   "anomaly": []
+  },
+  {
+   "t": 7.3349,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43144,
+   "dport": 443,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn"
+   ]
+  },
+  {
+   "t": 7.3549,
+   "proto": "DNS",
+   "size": 146,
+   "src": "8.8.8.8",
+   "dst": "192.168.1.20",
+   "sport": 53,
+   "dport": 33638,
+   "flags": "",
+   "payload": 106,
+   "anomaly": []
+  },
+  {
+   "t": 7.3717,
+   "proto": "TLS",
+   "size": 60,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 43144,
+   "flags": "SA",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 7.3913,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43144,
+   "dport": 443,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 7.5623,
+   "proto": "TLS",
+   "size": 120,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43144,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 80,
+   "anomaly": []
+  },
+  {
+   "t": 7.711,
+   "proto": "TLS",
+   "size": 1440,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43144,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 1400,
+   "anomaly": []
+  },
+  {
+   "t": 7.7428,
+   "proto": "TLS",
+   "size": 940,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43144,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 900,
+   "anomaly": []
+  },
+  {
+   "t": 7.7809,
+   "proto": "TLS",
+   "size": 1440,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43144,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 1400,
+   "anomaly": []
+  },
+  {
+   "t": 7.8629,
+   "proto": "TLS",
+   "size": 240,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43144,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 200,
+   "anomaly": []
+  },
+  {
+   "t": 8.0,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 1,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.0012,
+   "proto": "TLS",
+   "size": 240,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43144,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 200,
+   "anomaly": []
+  },
+  {
+   "t": 8.004,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 1,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.01,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 2,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.02,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 3,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.024,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 3,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.03,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 4,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.04,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 5,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.044,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 5,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.05,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 6,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.06,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 7,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.064,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 7,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.07,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 8,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.0791,
+   "proto": "TLS",
+   "size": 552,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43144,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 512,
+   "anomaly": []
+  },
+  {
+   "t": 8.08,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 9,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.084,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 9,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.09,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 10,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.1,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 11,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.104,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 11,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.11,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 12,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.12,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 13,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.124,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 13,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.13,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 14,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.14,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 15,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.144,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 15,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.1472,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 43144,
+   "dport": 443,
+   "flags": "FA",
+   "payload": 0,
+   "anomaly": [
+    "fin"
+   ]
+  },
+  {
+   "t": 8.15,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 16,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.16,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 17,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.164,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 17,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.17,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 18,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.18,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 19,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.184,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 19,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.19,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 20,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.2,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 21,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.204,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 21,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.21,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 22,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.22,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 23,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.224,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 23,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.23,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 24,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.24,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 25,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.244,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 25,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.25,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 26,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.26,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 27,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.264,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 27,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.27,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 28,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.28,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 29,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.284,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 29,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.29,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 30,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.3,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 31,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.304,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 31,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.31,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 32,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.32,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 33,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.324,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 33,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.33,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 34,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.34,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 35,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.344,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 35,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.35,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 36,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.36,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 37,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.364,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 37,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.37,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 38,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.38,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 39,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.384,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 39,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.39,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 40,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.4,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 41,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.404,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 41,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.41,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 42,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.42,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 43,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.424,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 43,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.43,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 44,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.44,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 45,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.444,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 45,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.45,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 46,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.46,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 47,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.464,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 47,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.47,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 48,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.48,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 49,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.484,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 49,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.49,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 50,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.5,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 51,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.504,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 51,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.51,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 52,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.52,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 53,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.524,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 53,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.53,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 54,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.54,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 55,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.544,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 55,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.55,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 56,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.56,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 57,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.564,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 57,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.57,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 58,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.58,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 59,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.584,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 59,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.59,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 60,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.6,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 61,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.604,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 61,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.6045,
+   "proto": "DNS",
+   "size": 103,
+   "src": "192.168.1.20",
+   "dst": "8.8.8.8",
+   "sport": 52277,
+   "dport": 53,
+   "flags": "",
+   "payload": 63,
+   "anomaly": []
+  },
+  {
+   "t": 8.61,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 62,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.62,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 63,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.624,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 63,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.6245,
+   "proto": "DNS",
+   "size": 129,
+   "src": "8.8.8.8",
+   "dst": "192.168.1.20",
+   "sport": 53,
+   "dport": 52277,
+   "flags": "",
+   "payload": 89,
+   "anomaly": []
+  },
+  {
+   "t": 8.63,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 64,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.64,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 65,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.644,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 65,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.65,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 66,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.66,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 67,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.664,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 67,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.67,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 68,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.68,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 69,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.684,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 69,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.69,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 70,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.7,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 71,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.704,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 71,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.71,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 72,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.72,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 73,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.724,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 73,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.73,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 74,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.74,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 75,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.744,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 75,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.75,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 76,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.76,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 77,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.764,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 77,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.77,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 78,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.78,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 79,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.784,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 79,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.79,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 80,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.8,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 81,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.804,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 81,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.81,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 82,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.82,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 83,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.824,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 83,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.83,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 84,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.84,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 85,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.844,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 85,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.85,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 86,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.86,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 87,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.864,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 87,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.87,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 88,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.88,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 89,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.884,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 89,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.89,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 90,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.9,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 91,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.904,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 91,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.91,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 92,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.92,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 93,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.924,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 93,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.93,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 94,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.94,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 95,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.944,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 95,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.95,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 96,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.96,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 97,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.964,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 97,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.97,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 98,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.98,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 99,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 8.984,
+   "proto": "TCP",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "10.0.0.66",
+   "sport": 99,
+   "dport": 51000,
+   "flags": "RA",
+   "payload": 0,
+   "anomaly": [
+    "reset"
+   ]
+  },
+  {
+   "t": 8.99,
+   "proto": "TCP",
+   "size": 54,
+   "src": "10.0.0.66",
+   "dst": "192.168.1.20",
+   "sport": 51000,
+   "dport": 100,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn",
+    "scan"
+   ]
+  },
+  {
+   "t": 9.1,
+   "proto": "ICMP",
+   "size": 70,
+   "src": "10.0.0.1",
+   "dst": "10.0.0.66",
+   "sport": null,
+   "dport": null,
+   "flags": "",
+   "payload": 0,
+   "anomaly": [
+    "unreachable"
+   ]
+  },
+  {
+   "t": 9.3,
+   "proto": "ICMP",
+   "size": 70,
+   "src": "10.0.0.1",
+   "dst": "10.0.0.66",
+   "sport": null,
+   "dport": null,
+   "flags": "",
+   "payload": 0,
+   "anomaly": [
+    "unreachable"
+   ]
+  },
+  {
+   "t": 9.5,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44000,
+   "dport": 443,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn"
+   ]
+  },
+  {
+   "t": 9.9,
+   "proto": "TLS",
+   "size": 740,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44000,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 700,
+   "anomaly": []
+  },
+  {
+   "t": 10.2,
+   "proto": "TLS",
+   "size": 54,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 44000,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 10.4,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44000,
+   "dport": 443,
+   "flags": "FA",
+   "payload": 0,
+   "anomaly": [
+    "fin"
+   ]
+  },
+  {
+   "t": 11.3,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44013,
+   "dport": 443,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn"
+   ]
+  },
+  {
+   "t": 11.7,
+   "proto": "TLS",
+   "size": 740,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44013,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 700,
+   "anomaly": []
+  },
+  {
+   "t": 12.0,
+   "proto": "TLS",
+   "size": 54,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 44013,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 12.2,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44013,
+   "dport": 443,
+   "flags": "FA",
+   "payload": 0,
+   "anomaly": [
+    "fin"
+   ]
+  },
+  {
+   "t": 13.1,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44026,
+   "dport": 443,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn"
+   ]
+  },
+  {
+   "t": 13.5,
+   "proto": "TLS",
+   "size": 740,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44026,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 700,
+   "anomaly": []
+  },
+  {
+   "t": 13.8,
+   "proto": "TLS",
+   "size": 54,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 44026,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 14.0,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44026,
+   "dport": 443,
+   "flags": "FA",
+   "payload": 0,
+   "anomaly": [
+    "fin"
+   ]
+  },
+  {
+   "t": 14.9,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44039,
+   "dport": 443,
+   "flags": "S",
+   "payload": 0,
+   "anomaly": [
+    "syn"
+   ]
+  },
+  {
+   "t": 15.3,
+   "proto": "TLS",
+   "size": 740,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44039,
+   "dport": 443,
+   "flags": "PA",
+   "payload": 700,
+   "anomaly": []
+  },
+  {
+   "t": 15.6,
+   "proto": "TLS",
+   "size": 54,
+   "src": "93.184.216.34",
+   "dst": "192.168.1.20",
+   "sport": 443,
+   "dport": 44039,
+   "flags": "A",
+   "payload": 0,
+   "anomaly": []
+  },
+  {
+   "t": 15.8,
+   "proto": "TLS",
+   "size": 54,
+   "src": "192.168.1.20",
+   "dst": "93.184.216.34",
+   "sport": 44039,
+   "dport": 443,
+   "flags": "FA",
+   "payload": 0,
+   "anomaly": [
+    "fin"
+   ]
+  }
+ ]
+}
