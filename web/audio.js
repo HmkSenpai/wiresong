@@ -27,18 +27,30 @@
       this.duck = new Tone.Gain(1);
       this.duck.connect(this.distortion);
       this.distortion.connect(this.limiter);
+      // §7 : réverbération en send parallèle — elle soude les notes
+      // détachées en un même espace, au lieu de sons secs juxtaposés.
+      this.reverb = new Tone.Reverb({ decay: 3.2, wet: 1 });
+      this.reverbSend = new Tone.Gain(0.32);
+      this.duck.connect(this.reverbSend);
+      this.reverbSend.connect(this.reverb);
+      this.reverb.connect(this.limiter);
 
       var out = this.duck;
       this.synths = {
-        // Nappe TLS : mélodie et fond sain (§3)
+        // Nappe d'accords (§7) : attaque lente, longue tenue — le lit harmonique
+        pad: new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: "sine" },
+          envelope: { attack: 0.6, decay: 0.8, sustain: 0.55, release: 1.6 },
+        }).connect(out),
+        // Nappe TLS : mélodie qui chante, enveloppe douce (§3 + §7)
         TLS: new Tone.PolySynth(Tone.Synth, {
           oscillator: { type: "triangle" },
-          envelope: { attack: 0.02, decay: 0.25, sustain: 0.35, release: 0.6 },
+          envelope: { attack: 0.04, decay: 0.35, sustain: 0.3, release: 0.9 },
         }).connect(out),
         // HTTP : mélodie claire (bonus §3, même famille que TLS)
         HTTP: new Tone.PolySynth(Tone.Synth, {
           oscillator: { type: "triangle" },
-          envelope: { attack: 0.01, decay: 0.2, sustain: 0.2, release: 0.4 },
+          envelope: { attack: 0.03, decay: 0.3, sustain: 0.25, release: 0.7 },
         }).connect(out),
         // TCP hors TLS : pulse sec (bonus §3)
         TCP: new Tone.PolySynth(Tone.Synth, {
@@ -80,6 +92,7 @@
           filterEnvelope: { attack: 0.001, decay: 0.25, sustain: 0.1, baseFrequency: 1800, octaves: -3 },
         }).connect(out),
       };
+      this.synths.pad.maxPolyphony = 24;
       this.synths.TLS.maxPolyphony = 64;
       this.synths.HTTP.maxPolyphony = 32;
       this.ready = true;
@@ -96,6 +109,10 @@
       var name = midiToNote(note.midi);
       var vel = note.velocity || 0.7;
 
+      if (note.kind === "pad") {
+        this.synths.pad.triggerAttackRelease(name, note.duration, when, vel);
+        return;
+      }
       if (note.kind === "percussion" && !M.hasTrueAnomaly(note.event)) {
         this.synths.percussion.triggerAttackRelease("C1", note.duration, when, vel);
         return;

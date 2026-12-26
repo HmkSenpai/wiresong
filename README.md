@@ -50,7 +50,8 @@ capture.pcap ──► pcap_to_events.py ──► events.json ──► web/ (T
 | Protocole (TLS, UDP, DNS…) | Instrument / timbre et couleur |
 | Taille du paquet (`payload`) | Hauteur (octave bornée −1/0/+1) et volume |
 | Intervalle entre paquets | Rythme : rafales = notes courtes |
-| Port de service (`min(sport, dport)`) | Degré dans la gamme pentatonique |
+| Port de service (`min(sport, dport)`) | Degré cible dans la gamme, adouci par la conduite de voix (§7 de `MAPPING_RULES.md`) |
+| Mesure (16 doubles-croches) | Accord de la progression (Am–F–C–G…) : nappe lente + mélodie recentrée sur ses tones |
 | SYN / FIN | Percussions (marqueurs rythmiques, pas des erreurs) |
 | `retransmission`, `reset`, `unreachable` | Dissonance : note désaccordée, triton après silence, chute de hauteur |
 | `scan` | Notes hors gamme (graine fixe) + distorsion pilotée par la tension S |

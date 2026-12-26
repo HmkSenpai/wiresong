@@ -149,8 +149,118 @@
   }
 
   /*
-   * Construit le planning de lecture (§2) :
-   * - temps compressés (silences) puis divisés par la vitesse ;
+   * §7 Musicalisation — le système derrière le « vent » des paquets
+   * (musique générative) : une progression d'accords guide la mélodie.
+   * Chaque accord = racine + tones (demi-tons relatifs à la tonique de la
+   * gamme). Les tones pentatoniques sont des tones d'accord ou des
+   * extensions consonantes : jamais à un demi-ton d'un tone d'accord,
+   * donc jamais faux sur l'accord.
+   *   mineure (La) : Am – F – C – G
+   *   majeure (Do) : C – G – Am – F
+   *   hirajoshi (La) : dyades tenses Am⁵ – F – E – C
+   */
+  var CHORDS = {
+    minor_pent: [
+      { root: 0, tones: [0, 3, 7] }, { root: 8, tones: [8, 0, 3] },
+      { root: 3, tones: [3, 7, 10] }, { root: 10, tones: [10, 2, 5] },
+    ],
+    major_pent: [
+      { root: 0, tones: [0, 4, 7] }, { root: 7, tones: [7, 11, 2] },
+      { root: 9, tones: [9, 0, 4] }, { root: 5, tones: [5, 9, 0] },
+    ],
+    hirajoshi: [
+      { root: 0, tones: [0, 7] }, { root: 8, tones: [8, 0] },
+      { root: 7, tones: [7, 3] }, { root: 3, tones: [3, 8] },
+    ],
+  };
+
+  function chordForBar(scaleName, bar) {
+    var prog = CHORDS[scaleName] || CHORDS.minor_pent;
+    return prog[((bar % prog.length) + prog.length) % prog.length];
+  }
+
+  function relPc(midi, root) { return ((midi - root) % 12 + 12) % 12; }
+
+  /*
+   * Adoucit les notes normales (§7) — jamais les anomalies (§4) :
+   * - mélodie : recentrée près de la note précédente (saut max une quinte,
+   *   7 demi-tons), préférence pour les tones de l'accord de la mesure,
+   *   petite pénalité de répétition ; la cible reste celle du §1
+   *   (port de service, octave par taille) affaiblie par ces contraintes ;
+   * - basse UDP : tonique de l'accord, une octave sous la gamme ;
+   * - percussion syn/fin normale : tonique grave de l'accord, atténuée ;
+   * - accents métriques : temps forts légèrement soulignés.
+   * Ajoute ensuite la nappe d'accords : une par mesure présente.
+   */
+  function musicalize(notes, scaleName, secPer16n, speed) {
+    var scale = SCALES[scaleName] || SCALES.minor_pent;
+    var prevMidi = scale.root;
+    var firstMelody = true;
+
+    notes.forEach(function (note) {
+      var bar = Math.floor(note.slot / 16);
+      var chord = chordForBar(scaleName, bar);
+      if (note.kind === "percussion") {
+        if (!hasTrueAnomaly(note.event)) {
+          note.midi = scale.root + chord.root - 24;
+          note.velocity = 0.38;
+        }
+        return;
+      }
+      if (note.kind !== "note" || hasTrueAnomaly(note.event)) return;
+
+      var desired = note.proto === "UDP"
+        ? scale.root + chord.root - 12
+        : note.midi;
+      var candidates = [];
+      for (var m = scale.root - 12; m <= scale.root + 24; m++) {
+        if (scale.offsets.indexOf(relPc(m, scale.root)) < 0) continue;
+        if (!firstMelody && Math.abs(m - prevMidi) > 7) continue; // saut max : quinte
+        candidates.push(m);
+      }
+      if (!candidates.length) candidates = [desired];
+      var best = candidates[0], bestCost = Infinity;
+      candidates.forEach(function (cand) {
+        var isChord = chord.tones.indexOf(relPc(cand, scale.root)) >= 0;
+        var cost = Math.abs(cand - desired) * 0.6
+          + Math.abs(cand - prevMidi) * 0.3
+          + (isChord ? 0 : 1.4)
+          + (cand === prevMidi && !firstMelody ? 5.0 : 0); // répéter coûte cher : on marche
+        if (cost < bestCost) { bestCost = cost; best = cand; }
+      });
+      note.midi = best;
+      prevMidi = best;
+      firstMelody = false;
+
+      if (note.slot % 16 === 0) note.velocity = Math.min(0.95, note.velocity * 1.12);
+      else if (note.slot % 4 === 0) note.velocity = Math.min(0.95, note.velocity * 1.05);
+    });
+
+    // Nappe : les tones de l'accord, une mesure par mesure avec du trafic.
+    var bars = {};
+    notes.forEach(function (n) { bars[Math.floor(n.slot / 16)] = true; });
+    var barSecs = 16 * secPer16n / speed;
+    Object.keys(bars).forEach(function (barStr) {
+      var bar = parseInt(barStr, 10);
+      var chord = chordForBar(scaleName, bar);
+      var base = scale.root - 12 + chord.root;
+      chord.tones.forEach(function (tonePc) {
+        var rel = ((tonePc - chord.root) % 12 + 12) % 12;
+        notes.push({
+          time: bar * 16 * secPer16n / speed, slot: bar * 16,
+          proto: "PAD", kind: "pad", midi: base + rel,
+          velocity: 0.17, duration: barSecs,
+          event: null, anomaly: [], count: 1, scanIndex: -1,
+        });
+      });
+    });
+    return notes;
+  }
+
+  /*
+   * Construit le planning de lecture (§2 + §7) :
+   * - temps compressés (silences), quantifiés sur la grille 16n (§7),
+   *   puis divisés par la vitesse ;
    * - entrée "visual" pour chaque paquet (ACK purs inclus) ;
    * - entrée "percussion" pour syn/fin ;
    * - entrée "note" mélodique (ACK purs exclus), fusionnée par case 16n
@@ -167,10 +277,11 @@
 
     var visuals = [], notes = [], scanIndex = 0;
     var fused = {}; // clé "slot|proto" -> note (paquets normaux seulement)
+    var secPer16n = 60 / bpm / 4;
 
     sorted.forEach(function (e, i) {
-      var playT = times[i] / speed;
       var slot = slotFor(times[i], bpm);
+      var playT = slot * secPer16n / speed; // §7 : temps quantifié sur la grille
       var anomaly = (e.anomaly || []).slice();
 
       visuals.push({ time: playT, slot: slot, event: e });
@@ -220,6 +331,8 @@
 
     notes = applyRateCap(notes);
     notes.sort(function (a, b) { return a.time - b.time; });
+    notes = musicalize(notes, scaleName, secPer16n, speed); // §7 (pads inclus)
+    notes.sort(function (a, b) { return a.time - b.time; });
     visuals.sort(function (a, b) { return a.time - b.time; });
 
     var duration = notes.length ? notes[notes.length - 1].time : 0;
@@ -265,6 +378,7 @@
     tensionSeries: tensionSeries, tensionAt: tensionAt, distortionWet: distortionWet,
     mulberry32: mulberry32, scanDetuneSemitones: scanDetuneSemitones,
     durationForGap: durationForGap, buildSchedule: buildSchedule,
+    CHORDS: CHORDS, chordForBar: chordForBar, musicalize: musicalize,
   };
 
   global.WiresongMapping = api;

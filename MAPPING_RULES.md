@@ -184,4 +184,19 @@ Mesurées avec `--demo` : en trafic calme S reste à **0**, pendant le scan il m
 ## 6. Son global et présentation en visio
 
 - Ajouter un **limiteur** (`Tone.Limiter`) sur la sortie générale pour éviter les pics.
-- Les plateformes de visio compressent l'audio partagé : les timbres subtils et la distorsion peuvent s'écraser. Partager l'écran **avec le son de l'ordinateur**, tester avant le 3 janvier, et garder une **vidéo de secours** avec le son déjà enregistré.
+- Les plateformes de visio compressent l'audio partagé : les timbres subtils et la distorsion peuvent s'écrasser. Partager l'écran **avec le son de l'ordinateur**, tester avant le 3 janvier, et garder une **vidéo de secours** avec le son déjà enregistré.
+
+---
+
+## 7. Musicalisation (ajoutée après écoute : le trafic brut sonnait « bruit »)
+
+Les sections 1-5 décrivent la matière première (hauteurs cibles, anomalies, tension). Sans cadre musical, des notes justes mais sans rapport entre elles restent du bruit. La musicalisation ajoute le *système* — les paquets décident **quand** les notes sonnent, ces règles décident **quoi** (musique générative : on compose les contraintes, pas la mélodie).
+
+- **Quantification stricte** : le temps de lecture effectif d'un événement est sa case 16n × la durée de la case (`60/BPM/4`), divisé par la vitesse. Le pouls devient audible ; la compression des silences (§2) reste appliquée avant.
+- **Progression d'accords, une par mesure** (16 cases) : mineure = Am–F–C–G, majeure = C–G–Am–F, hirajoshi = dyades tenses. Les notes d'une gamme pentatonique anhémitonique sont des tones d'accord ou des extensions consonantes : jamais à un demi-ton d'un tone, donc jamais fausses sur l'accord.
+- **Conduite de voix** : la hauteur cible des §1 (port, octave par taille) est affinée par coût — proximité avec la cible + proximité avec la note précédente (saut maximal : une quinte, 7 demi-tons) + préférence pour les tones de l'accord du moment + pénalité de répétition. Résultat mesuré sur la démo : 0 répétition, 76-88 % de tones d'accord selon la gamme.
+- **Nappe d'accords** : à chaque mesure contenant du trafic, les tones de l'accord sont joués en `pad` lent (attaque 0,6 s) à faible vélocité — le lit harmonique sous la mélodie.
+- **Basse et percussion recentrées** : l'UDP joue la tonique de l'accord (octave grave) ; SYN/FIN normaux jouent la tonique deux octaves plus bas, atténués (vélocité 0,38).
+- **Accents métriques** : temps fort de mesure ×1,12, temps de battement ×1,05 (plafond 0,95).
+- **Réverbération** en send parallèle (environ 1/3 du signal, decay 3,2 s) et enveloppes TLS/HTTP adoucies : les notes soudées en un espace, au lieu de sons secs juxtaposés.
+- **Anomalies exclues** : reset, retransmission, unreachable et scan gardent leurs hauteurs brutes et leurs effets (§4). La musicalisation ne concerne que le trafic normal.
