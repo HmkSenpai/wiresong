@@ -16,7 +16,7 @@ Projet créé pour **InnovArt 2027 - Art and Technology Hack Day** (soumission l
 2. Clique **« Écouter la démo »** - un seul clic : la démo se charge, le son se débloque (le navigateur l'exige) et la lecture démarre.
 3. Tu entends d'abord un trafic TLS/DNS calme et harmonieux. À ~8 s, un **scan de 100 ports** casse l'harmonie : notes hors gamme, distorsion qui monte avec le score de tension S, couleur d'alerte à l'écran. Puis retour au calme.
 
-Contrôles : tempo (défaut 110 BPM), choix de la gamme (pentatonique mineure/majeure, hirajoshi), vitesse de lecture ×1/×4/×16.
+Contrôles : tempo (défaut 110 BPM), choix de la gamme (pentatonique mineure/majeure, hirajoshi), vitesse de lecture ×1/×4/×16, mode d'affichage (carte réseau ou abstrait), barre de progression sous le visuel (cliquable pour se déplacer dans la capture).
 
 ## Ta propre capture
 

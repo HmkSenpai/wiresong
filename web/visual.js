@@ -70,6 +70,18 @@
       this.nodes.forEach(function (n) { n.flash = 0; });
     },
 
+    // Déplacement dans la lecture (barre de progression) : on repart du
+    // curseur correspondant au nouvel instant, sans faire apparaître
+    // en rafale tous les paquets écoulés pendant le saut.
+    seekTo: function (t) {
+      this.restartPlayback();
+      if (!this.schedule) return;
+      var visuals = this.schedule.visuals;
+      var i = 0;
+      while (i < visuals.length && visuals[i].time <= t) i++;
+      this.spawned = i;
+    },
+
     setMode: function (mode) {
       if (mode !== "map" && mode !== "abstract") return;
       if (mode === this.mode) return;

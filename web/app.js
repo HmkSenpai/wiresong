@@ -23,6 +23,22 @@
   var $ = function (id) { return document.getElementById(id); };
   function setStatus(text) { $("status").textContent = text; }
 
+  function formatTime(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function updateProgress(t, dur) {
+    var pct = dur > 0 ? Math.min(100, Math.max(0, (t / dur) * 100)) : 0;
+    $("progressfill").style.width = pct + "%";
+    $("progressTrack").setAttribute("aria-valuenow", String(Math.round(pct)));
+    var txt = formatTime(Math.min(t, dur)); // le dernier tick dépasse la durée : on borne l'affichage
+    if ($("progresstime").textContent !== txt) $("progresstime").textContent = txt;
+    var dtxt = formatTime(dur);
+    if ($("progressdur").textContent !== dtxt) $("progressdur").textContent = dtxt;
+  }
+
   function playLabel() {
     if (state.playing) return "Pause";
     if (state.paused) return "Reprendre";
@@ -46,6 +62,7 @@
     state.schedule = M.buildSchedule(state.document.events || [], p);
     state.tension = M.tensionSeries(state.document.events || []);
     window.WiresongVisual.setSchedule(state.schedule, state.tension);
+    updateProgress(0, state.schedule.duration);
     if (state.playing && restart) startPlayback(0);
   }
 
@@ -67,6 +84,7 @@
     var visuals = state.schedule.visuals;
     var vi = 0, lastEvent = null;
     window.WiresongAudio.play(state.schedule, state.tension, function (t, s) {
+      updateProgress(t, state.schedule.duration);
       $("tensionbar").style.width = Math.round(s * 100) + "%";
       var tv = $("tensionval");
       tv.textContent = s.toFixed(2);
@@ -156,6 +174,7 @@
       state.paused = true;
       refreshButton();
       setStatus("Pause.");
+      if (state.schedule) updateProgress(window.WiresongAudio.now(), state.schedule.duration);
       return;
     }
     try {
@@ -197,6 +216,41 @@
         : "Ce .pcap n'a pas pu être lu ici. Essaie un .pcap exporté de Wireshark, " +
           "ou convertis-le avec pcap_to_events.py (voir le README).");
     }
+  }
+
+  // Déplacement dans la lecture via la barre de progression (clic ou flèches).
+  // Sans effet avant la première lecture : l'audio doit être débloqué d'abord.
+  function seekToTime(target) {
+    if (!state.schedule || !state.audioReady) return;
+    target = Math.min(state.schedule.duration, Math.max(0, target));
+    var wasPlaying = state.playing;
+    window.WiresongVisual.seekTo(target);
+    startPlayback(target);
+    if (!wasPlaying) {
+      window.WiresongAudio.pause();
+      state.playing = false;
+      state.paused = true;
+      refreshButton();
+      setStatus("Pause à " + formatTime(target) + ".");
+    }
+    updateProgress(target, state.schedule.duration);
+  }
+
+  function wireProgress() {
+    var track = $("progressTrack");
+    track.addEventListener("click", function (ev) {
+      if (!state.schedule) return;
+      var r = track.getBoundingClientRect();
+      if (!r.width) return;
+      var ratio = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
+      seekToTime(ratio * state.schedule.duration);
+    });
+    track.addEventListener("keydown", function (ev) {
+      if (!state.schedule || (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight")) return;
+      ev.preventDefault();
+      var delta = ev.key === "ArrowRight" ? 5 : -5;
+      seekToTime(window.WiresongAudio.now() + delta);
+    });
   }
 
   function wireDrop() {
@@ -242,6 +296,7 @@
   function wire() {
     $("playbtn").addEventListener("click", onPlayClick);
     wireDrop();
+    wireProgress();
 
     document.querySelectorAll("[data-view-mode]").forEach(function (btn) {
       btn.addEventListener("click", function () {

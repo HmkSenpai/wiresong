@@ -51,6 +51,11 @@
                background: rgba(6,8,13,.72); color: var(--cyan); font-size: 15px; opacity: 0; transition: opacity .15s; }
   .stage.dragging .drop-hint { opacity: 1; }
 
+  .progress { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 11px; color: var(--mut); font-variant-numeric: tabular-nums; }
+  .progress .track { flex: 1; height: 5px; background: #16202e; border-radius: 99px; overflow: hidden; cursor: pointer; }
+  .progress .track:focus-visible { outline: 2px solid var(--txt); outline-offset: 3px; }
+  .progress .fill { height: 100%; width: 0%; background: var(--cyan); border-radius: 99px; }
+
   .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: 12px; color: var(--mut); }
   .legend .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; }
 
@@ -116,6 +121,14 @@
     <div class="drop-hint">Lâche ton .pcap pour le lire ici, dans le navigateur</div>
   </section>
 
+  <div class="progress mono" aria-label="Progression de la lecture">
+    <span id="progresstime">0:00</span>
+    <div class="track" id="progressTrack" role="progressbar" tabindex="0"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+         title="Cliquer pour se déplacer dans la lecture"><div class="fill" id="progressfill"></div></div>
+    <span id="progressdur">0:00</span>
+  </div>
+
   <p class="legend" aria-label="Couleur des paquets selon le protocole">
     <span><i class="dot" style="background:#38bdf8"></i>TLS</span>
     <span><i class="dot" style="background:#a78bfa"></i>UDP</span>
@@ -165,16 +178,14 @@
 </main>
 
 <footer>
-  Wiresong · InnovArt 2027 · licence MIT · code assisté par IA, déclaré dans le
-  <a href="https://github.com/HmkSenpai/wiresong">README</a> - conversion `.pcap → events.json` possible en local avec `pcap_to_events.py`.
-</footer>
+  Wiresong · InnovArt 2027 · <a href="https://github.com/HmkSenpai/wiresong">README</a> </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/tone@15.0.4/build/Tone.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
 <script src="mapping.js?v=20261226-v4"></script>
 <script src="audio.js?v=20261226-v4"></script>
-<script src="visual.js?v=20261226-v5"></script>
+<script src="visual.js?v=20261226-v6"></script>
 <script src="pcap.js?v=20261226-v3"></script>
-<script src="app.js?v=20261226-v5"></script>
+<script src="app.js?v=20261226-v7"></script>
 </body>
 </html>

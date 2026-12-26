@@ -41,6 +41,19 @@ test("relance : restartPlayback réarme la diffusion des paquets", () => {
     "après redémarrage, le visuel ne respawn rien (bug « son sans image »)");
 });
 
+test("seekTo : le curseur saute au nouvel instant sans rafale de paquets", () => {
+  const s = demoSchedule();
+  V.setSchedule(s, []);
+  V.seekTo(0.5); // après les 2 premiers événements quantifiés (0.136, 0.409)
+  assert.equal(V.spawned, 2);
+  assert.equal(V.particles.length, 0);
+  fakeMillis += 5000;
+  V.spawnDue(0.5);
+  assert.equal(V.spawned, 2, "aucun paquet écoulé ne doit réapparaître après un saut");
+  V.spawnDue(s.duration + 1);
+  assert.ok(V.spawned > 2 && V.particles.length > 0, "la diffusion reprend après le saut");
+});
+
 test("modes : map par défaut, abstract accepté, valeur inconnue ignorée", () => {
   V.setMode("map");
   assert.equal(V.mode, "map");
